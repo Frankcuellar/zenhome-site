@@ -472,7 +472,7 @@
         <h2>¿Listo para tu proyecto?</h2>
         <p>Platícanos tu idea y te ayudamos a hacerla realidad.</p>
         <a href="https://wa.me/528115269496?text=Hola%2C%20vi%20el%20blog%20de%20ZenHome%20y%20me%20interesa%20platicar%20sobre%20mi%20proyecto" class="cta-button"
-           onclick="gtag('event','click_whatsapp',{event_category:'conversion',event_label:'blog_hub_cta'});">
+           onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'blog_hub_cta'});">
             Cotiza por WhatsApp →
         </a>
     </section>
@@ -552,5 +552,8 @@
         });
     })();
     </script>
+<script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
+</script>
 </body>
 </html>
