@@ -121,62 +121,76 @@
     }
     </script>
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "¿Cuánto cuesta una cocina integral a la medida en Monterrey?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. Cotización personalizada gratuita."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Qué incluye el precio?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Cuánto tiempo tarda?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "4 a 8 semanas desde diseño hasta instalación."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Diferencia entre melamina y MDF laqueado?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Melamina: económica, resistente a humedad, gran variedad de texturas y colores. MDF laqueado: acabados elegantes brillantes o mate, aspecto premium. Ambos son duraderos y de fácil mantenimiento."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Trabajan con electrodomésticos empotrados?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Sí, coordinamos integración completa en rango premium y lujo."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "¿Qué zonas cubren?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Toda la zona metropolitana de Monterrey."
-                }
-            }
-        ]
+      "@type": "Question",
+      "name": "¿Cuánto cuesta una cocina integral a la medida en Monterrey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. La cotización se presenta en la cita en showroom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué incluye el precio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito. No incluye electrodomésticos ni sus conexiones (luz, gas y agua), que corren por cuenta del cliente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El diseño 3D y la cotización tienen costo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Los hacemos contigo, sin costo, durante la cita en showroom, después de una llamada inicial para conocer lo que necesitas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo tarda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De 4 a 6 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Diferencia entre melamina y MDF laqueado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Melamina: económica, resistente a humedad, gran variedad de texturas. MDF laqueado: acabados elegantes brillantes o mate, aspecto premium. Ambos son duraderos y de fácil mantenimiento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Trabajan con electrodomésticos empotrados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Diseñamos los espacios con las medidas de tus equipos. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Retiran la cocina anterior?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué zonas cubren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toda la zona metropolitana de Monterrey."
+      }
     }
-    </script>
+  ]
+}</script>
 
     <style>
         * {
@@ -590,9 +604,9 @@ nav ul {
 
         .steps-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
@@ -1081,10 +1095,12 @@ nav ul {
     <section class="hero">
         <div class="hero-container">
             <h1>¿Cuánto Cuesta una Cocina Integral a la Medida en Monterrey?</h1>
-            <p class="hero-subtitle">Guía de precios actualizada 2026. Desde $85,000 hasta $350,000+ según tamaño, materiales y diseño. Cotización transparente con diseño 3D incluido.</p>
-            <p class="hero-microcopy">⚡ Cotización gratis · Respuesta en menos de 2 horas · Diseño 3D incluido</p>
-            <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Cotizar por WhatsApp</a>
+            <p class="hero-pregunta" style="font-size:1.3rem;font-weight:700;margin:0 0 .5rem;">¿Qué te gustaría que fuera diferente en tu cocina?</p>
+            <p class="hero-subtitle">Más espacio para guardar, una distribución cómoda y una cocina que disfrutes todos los días. Diseñamos y fabricamos cocinas completas a medida en Monterrey y su zona metropolitana.</p>
+            <p class="hero-precio" style="font-size:1.15rem;font-weight:700;margin:0 0 1.25rem;">Proyectos desde $85,000</p>
+            <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Platiquemos sobre tu cocina</a>
             <a href="tel:+528115269496" class="cta-button cta-call" style="background:transparent;color:inherit;border:2px solid currentColor;margin-left:.5rem;margin-top:.5rem">Llamar</a>
+            <p class="hero-microcopy" style="margin-top:1rem">+300 cocinas entregadas · 4.4★ Google (69 opiniones) · Fabricación propia</p>
         </div>
     </section>
 
@@ -1123,7 +1139,7 @@ nav ul {
                         <li>Cubierta de cuarzo Caesarstone</li>
                         <li>Herrajes Blum con push-open</li>
                         <li>Iluminación LED integrada</li>
-                        <li>Electrodomésticos empotrados incluidos</li>
+                        <li>Espacios a la medida de tus electrodomésticos</li>
                     </ul>
                     <div class="pricing-ideal">Ideal para: Casas residenciales y familias</div>
                     <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20Premium.%20Quisiera%20cotizar." class="pricing-cta">Cotizar</a>
@@ -1141,7 +1157,7 @@ nav ul {
                         <li>Cubierta mármol/Dekton/Neolith</li>
                         <li>Herrajes premium Blum/Hettich</li>
                         <li>Iluminación ambiental y funcional</li>
-                        <li>Proyecto ejecutivo + renders fotorrealistas</li>
+                        <li>Diseño 3D a detalle en showroom</li>
                     </ul>
                     <div class="pricing-ideal">Ideal para: Residencias premium</div>
                     <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20de%20Lujo.%20Quisiera%20cotizar." class="pricing-cta">Cotizar</a>
@@ -1194,6 +1210,19 @@ nav ul {
         </div>
     </section>
 
+    <!-- SITUACIONES -->
+    <section class="situaciones" style="padding:3rem 1rem;background:#f8f9fc">
+        <div class="section-container" style="max-width:900px;margin:0 auto">
+            <h2 class="section-title">¿Te pasa esto con tu cocina?</h2>
+            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>📦 Tienes que mover cosas para poder cocinar.</strong><br>No hay dónde guardar ni superficie libre para trabajar, y cada vez que cocinas empiezas acomodando.</li>
+                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>🔧 Sigues adaptándote a una distribución incómoda.</strong><br>Puertas que ya no cierran, esquinas que no se usan y recorridos de un lado a otro a los que te acostumbraste por años.</li>
+                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>🍳 ¿La distribución de tu cocina te dificulta preparar tus comidas?</strong><br>Poca superficie para trabajar, recorridos de un lado a otro o cosas que estorban mientras cocinas.</li>
+            </ul>
+            <p style="text-align:center;margin-top:1.5rem">Cuéntanos qué te gustaría que fuera diferente: empezamos con una llamada.</p>
+        </div>
+    </section>
+
     <!-- FACTORS SECTION -->
     <section class="factors">
         <div class="section-container">
@@ -1222,12 +1251,12 @@ nav ul {
                 <div class="factor-card">
                     <div class="factor-icon" aria-hidden="true">🍳</div>
                     <h3>Electrodomésticos</h3>
-                    <p>Se pueden cotizar por separado o integrar en el proyecto.</p>
+                    <p>Corren por tu cuenta, igual que sus conexiones. Diseñamos los espacios con las medidas de tus equipos.</p>
                 </div>
                 <div class="factor-card">
                     <div class="factor-icon" aria-hidden="true">✏️</div>
                     <h3>Nivel de Personalización</h3>
-                    <p>Diseño estándar vs proyecto ejecutivo con renders.</p>
+                    <p>Distribución estándar vs diseño completamente a la medida.</p>
                 </div>
             </div>
         </div>
@@ -1236,22 +1265,27 @@ nav ul {
     <!-- PROCESS SECTION -->
     <section class="process">
         <div class="section-container">
-            <h2 class="section-title">Cómo Funciona</h2>
+            <h2 class="section-title">Cómo Trabajamos</h2>
             <div class="steps-container">
                 <div class="step">
                     <div class="step-number">1</div>
-                    <h3>Consulta + Medición Gratis</h3>
-                    <p>Visitamos tu espacio, medimos, entendemos tu presupuesto y estilo de vida.</p>
+                    <h3>Llamada inicial</h3>
+                    <p>Platicamos qué necesitas resolver en tu cocina y la inversión que tienes en mente.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">2</div>
-                    <h3>Diseño 3D Personalizado</h3>
-                    <p>Ves tu cocina antes de fabricarla. Ajustes ilimitados hasta que sea perfecta.</p>
+                    <h3>Cita en showroom</h3>
+                    <p>Diseñamos tu cocina en 3D contigo, ves los materiales en físico y te presentamos la cotización.</p>
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
-                    <h3>Fabricación e Instalación</h3>
-                    <p>Fabricación propia con seguimiento semanal. Instalación profesional en 3-5 semanas.</p>
+                    <h3>Apartas tu proyecto</h3>
+                    <p>Si te convence, apruebas el diseño y das el anticipo.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Visita técnica, fabricación e instalación</h3>
+                    <p>Medimos en tu casa para ajustar cada detalle. Fabricación propia e instalación en 4 a 6 semanas desde la aprobación y el anticipo.</p>
                 </div>
             </div>
         </div>
@@ -1284,14 +1318,14 @@ nav ul {
             <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.3rem;">Lo que dicen nuestros clientes</h3>
             <div class="testimonials">
                 <div class="testimonial">
-                    <p class="testimonial-text">"Nuestra cocina quedó exactamente como la vimos en el diseño 3D. El equipo fue puntual y profesional. Recomendamos 100% a ZenHome."</p>
-                    <div class="testimonial-author">- Maria G.</div>
-                    <div class="testimonial-role">San Pedro, NL</div>
+                    <p class="testimonial-text">"Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma, sin duda los recomendaría y buscaría para futuros proyectos."</p>
+                    <div class="testimonial-author">- Sergio G.</div>
+                    <div class="testimonial-role">Reseña en Google</div>
                 </div>
                 <div class="testimonial">
-                    <p class="testimonial-text">"Cotizamos con 3 empresas y ZenHome fue la mejor relación calidad-precio. La cubierta de cuarzo es espectacular y durará muchos años."</p>
-                    <div class="testimonial-author">- Roberto L.</div>
-                    <div class="testimonial-role">Cumbres, NL</div>
+                    <p class="testimonial-text">"Excelente trabajo!!! Cumplieron en tiempo y calidad, me gusto mucho mi cocina!!! Los super recomiendo ✅️"</p>
+                    <div class="testimonial-author">- Esmeralda R.</div>
+                    <div class="testimonial-role">Reseña en Google</div>
                 </div>
             </div>
         </div>
@@ -1354,7 +1388,7 @@ nav ul {
             <div class="cross-links-grid">
                 <a href="/cocinas-integrales-monterrey/" class="cross-link-card">
                     <h3>🍳 Cocinas Integrales en Monterrey</h3>
-                    <p>Diseño, fabricación y remodelación de cocinas integrales a la medida. Conoce el servicio completo.</p>
+                    <p>Diseño, fabricación e instalación de cocinas integrales completas a la medida. Conoce el servicio completo.</p>
                 </a>
                 <a href="/materiales-cocina-integral-monterrey/" class="cross-link-card">
                     <h3>🪵 Materiales de Cocina</h3>
@@ -1385,21 +1419,28 @@ nav ul {
                     <span>¿Cuánto cuesta una cocina integral a la medida en Monterrey?</span>
                     <span class="faq-toggle">v</span>
                 </button>
-                <div class="faq-answer">Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. Cotización personalizada gratuita.</div>
+                <div class="faq-answer">Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. La cotización se presenta en la cita en showroom.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     <span>¿Qué incluye el precio?</span>
                     <span class="faq-toggle">v</span>
                 </button>
-                <div class="faq-answer">Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito.</div>
+                <div class="faq-answer">Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito. No incluye electrodomésticos ni sus conexiones (luz, gas y agua), que corren por cuenta del cliente.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿El diseño 3D y la cotización tienen costo?</span>
+                    <span class="faq-toggle">v</span>
+                </button>
+                <div class="faq-answer">No. Los hacemos contigo, sin costo, durante la cita en showroom, después de una llamada inicial para conocer lo que necesitas.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     <span>¿Cuánto tiempo tarda?</span>
                     <span class="faq-toggle">v</span>
                 </button>
-                <div class="faq-answer">4 a 8 semanas desde diseño hasta instalación.</div>
+                <div class="faq-answer">De 4 a 6 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
@@ -1413,7 +1454,14 @@ nav ul {
                     <span>¿Trabajan con electrodomésticos empotrados?</span>
                     <span class="faq-toggle">v</span>
                 </button>
-                <div class="faq-answer">Sí, coordinamos integración completa en rango premium y lujo.</div>
+                <div class="faq-answer">Diseñamos los espacios con las medidas de tus equipos. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>¿Retiran la cocina anterior?</span>
+                    <span class="faq-toggle">v</span>
+                </button>
+                <div class="faq-answer">Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
@@ -1428,9 +1476,9 @@ nav ul {
     <!-- FINAL CTA SECTION -->
     <section class="final-cta" id="contacto">
         <div class="section-container">
-            <h2>Tu Cocina Integral a la Medida Empieza Aquí</h2>
-            <p>Recibe tu cotización personalizada con diseño 3D en menos de 48 horas. Sin compromiso, sin costo. Más de 300 familias en Monterrey ya transformaron su espacio con ZenHome.</p>
-            <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Cotizar por WhatsApp</a>
+            <h2>Tu Cocina Integral a la Medida Empieza con una Llamada</h2>
+            <p>Cuéntanos qué ya no te funciona de tu cocina. Después te invitamos al showroom a diseñarla en 3D contigo. Proyectos desde $85,000. Más de 300 familias en Monterrey ya tienen su cocina ZenHome.</p>
+            <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Platiquemos sobre tu cocina</a>
         </div>
     </section>
 
