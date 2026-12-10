@@ -7,110 +7,88 @@
   <meta name="robots" content="noindex, nofollow"/>
   <link href="/favicon.ico" rel="icon" sizes="any"/>
   <link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
-  <style>
-    :root {
-      --primary: #37ca37;
-      --secondary: #188bf6;
-      --dark: #0E182C;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f8f9fa;
-      color: var(--dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-    }
-    .container {
-      max-width: 560px;
-    }
-    .error-code {
-      font-size: 8rem;
-      font-weight: 800;
-      line-height: 1;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      color: var(--dark);
-    }
-    p {
-      font-size: 1.1rem;
-      color: #555;
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-    .actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.8rem;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-secondary {
-      background: #fff;
-      color: var(--dark);
-      border: 2px solid #e2e8f0;
-    }
-    .btn-whatsapp {
-      background: #25D366;
-      color: #fff;
-    }
-    .footer-note {
-      margin-top: 3rem;
-      font-size: 0.85rem;
-      color: #999;
-    }
-    .footer-note a {
-      color: var(--secondary);
-      text-decoration: none;
-    }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210">
 </head>
 <body>
-  <div class="container">
-    <div class="error-code">404</div>
-    <h1>Página no encontrada</h1>
-    <p>Lo sentimos, la página que buscas no existe o ha sido movida. Pero no te preocupes, podemos ayudarte a encontrar lo que necesitas.</p>
-    <div class="actions">
-      <a href="/" class="btn btn-primary">Ir al inicio</a>
-      <a href="/proyectos/" class="btn btn-secondary">Ver proyectos</a>
-      <a href="https://wa.me/528115269496?text=Hola%2C%20necesito%20informaci%C3%B3n" class="btn btn-whatsapp" target="_blank" rel="noopener">
-        WhatsApp
-      </a>
-    </div>
-    <p class="footer-note">
-      <a href="/">ZenHome</a> &mdash; Cocinas integrales y diseño de interiores en Monterrey
-    </p>
+<!-- zh:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__fila">
+    <a class="cab__logo" href="/" aria-label="ZenHome, inicio"><img src="/img/logo-zenhome-azul.webp" alt="ZenHome" width="156" height="160"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li class="cab__sub"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
+          <ul>
+            <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
+            <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
+            <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
+          </ul>
+        </li>
+        <li><a href="/closets-monterrey/">Closets</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
+        <li><a href="/sobre-nosotros/">Nosotros</a></li>
+        <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="boton cab__cta" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotizaci%C3%B3n.">Cotizar</a>
+    <button class="cab__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
+</header>
+<!-- /zh:cabecera -->
+<main id="contenido" class="perdida"><div class="ancho">
+<p class="perdida__num">404</p>
+<h1>Página no encontrada</h1>
+<p class="hero-subtitle">Lo sentimos, la página que buscas no existe o ha sido movida. Pero no te preocupes, podemos ayudarte a encontrar lo que necesitas.</p>
+<div class="acciones"><a href="/" class="boton">Ir al inicio</a><a href="/proyectos/" class="boton boton--linea">Ver proyectos</a><a href="https://wa.me/528115269496?text=Hola%2C%20necesito%20informaci%C3%B3n" class="boton boton--linea" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></main>
+<!-- zh:pie -->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__cols">
+      <div>
+        <img class="pie__logo" src="/img/logo-zenhome-blanco.webp" alt="ZenHome" width="156" height="160" loading="lazy">
+        <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
+        <p>Teléfono: <a href="tel:+528115269496">+52 811 526 9496</a><br>WhatsApp: <a href="https://wa.me/528115269496">811 526 9496</a><br><a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/cocinas-integrales-monterrey/">Cocinas integrales</a></li>
+          <li><a href="/closets-monterrey/">Clósets y vestidores</a></li>
+          <li><a href="/diseno-interiores-monterrey/">Diseño de interiores</a></li>
+          <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
+          <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
+          <li><a href="/servicios/">Todos los servicios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conoce más</h3>
+        <ul>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Guía de precios</a></li>
+          <li><a href="/materiales-cocina-integral-monterrey/">Guía de materiales</a></li>
+          <li><a href="/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Showrooms, con cita</h3>
+        <p>Plaza Tauro: C. Tauro 206, Linda Vista, 67129 Guadalupe, N.L.</p>
+        <p>Plaza Alena Sur: Pedro Martínez, Col. Nuevo Repueblo, 64700 Monterrey, N.L.</p>
+        <p>Lunes a domingo, 10:00 a 22:00</p>
+        <p><a href="https://www.facebook.com/ZenHomeMx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/zenhomemx" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@zenhome8" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="pie__legal"><span>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a></div>
+  </div>
+</footer>
+<script src="/styles/zenhome.js?v=20261210" defer></script>
+<!-- /zh:pie -->
 </body>
 </html>

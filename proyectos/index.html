@@ -21,9 +21,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"/>
 <link rel="apple-touch-icon" href="/icon-192.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
 
 <script type="application/ld+json">
 {
@@ -46,401 +43,29 @@
   }
 }
 </script>
-
-<style>
-  :root {
-    --blue-dark: #000321;
-    --blue: #0038FF;
-    --blue-mid: #1542b0;
-    --blue-light: #3668e5;
-    --bg-light: #e7edf9;
-    --bg-soft: #F6F6FF;
-    --gold: #eddb7e;
-    --text: #0E182C;
-    --text-muted: #8893A8;
-    --white: #ffffff;
-    --green-wa: #25D366;
-    --radius: 12px;
-    --shadow: 0 2px 8px rgba(0,3,33,0.10);
-    --shadow-hover: 0 8px 24px rgba(0,3,33,0.15);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Roboto', sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ===== HEADER ===== */
-  .zh-header {
-    background-color: #184ac6;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  .header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-  }
-
-  .logo img {
-    height: 30px;
-    width: auto;
-  }
-
-  nav ul {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-  }
-
-  nav a {
-    text-decoration: none;
-    color: #ffffff;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.3s ease;
-  }
-
-  nav a:hover {
-    color: var(--primary);
-  }
-
-        /* ========== MOBILE HAMBURGER MENU ========== */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.8rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            line-height: 1;
-            z-index: 101;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block !important;
-            }
-
-            .header-container {
-                position: relative;
-                padding: 1rem;
-            }
-
-            nav ul {
-                display: none !important;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 0.5rem 1.5rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                z-index: 100;
-                list-style: none;
-            }
-
-            nav ul.open {
-                display: flex !important;
-            }
-
-            nav ul li {
-                padding: 0.75rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            nav a {
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo img {
-                height: 24px;
-            }
-        }
-@media (max-width: 768px) {
-nav ul {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: #184ac6;
-      flex-direction: column;
-      padding: 1rem 2rem;
-      gap: 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    nav ul.open {
-      display: flex;
-    }
-
-    nav ul li {
-      padding: 0.8rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    nav ul li:last-child {
-      border-bottom: none;
-    }
-
-    .header-container {
-      position: relative;
-    }
-  }
-
-  /* ===== HERO ===== */
-  .hero {
-    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
-    color: var(--white);
-    padding: 80px 40px 60px;
-    text-align: center;
-  }
-  .hero-breadcrumb {
-    font-size: 14px;
-    opacity: 0.7;
-    margin-bottom: 20px;
-  }
-  .hero-breadcrumb a { color: var(--white); text-decoration: none; }
-  .hero-breadcrumb a:hover { text-decoration: underline; }
-  .hero h1 {
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 900;
-    line-height: 1.2;
-    margin-bottom: 16px;
-  }
-  .hero p {
-    font-size: 18px;
-    opacity: 0.85;
-    max-width: 640px;
-    margin: 0 auto 28px;
-  }
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-top: 32px;
-    flex-wrap: wrap;
-  }
-  .hero-stat-num { font-size: 36px; font-weight: 900; color: var(--gold); }
-  .hero-stat-label { font-size: 14px; opacity: 0.8; }
-
-  /* ===== FILTERS ===== */
-  .filters {
-    background: var(--bg-soft);
-    padding: 24px 40px;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid #e0e4ef;
-  }
-  .filter-btn {
-    background: var(--white);
-    border: 1px solid #d0d5e3;
-    padding: 10px 22px;
-    border-radius: 24px;
-    font-family: 'Roboto', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
-  .filter-btn.active {
-    background: var(--blue);
-    color: var(--white);
-    border-color: var(--blue);
-  }
-
-  /* ===== GRID ===== */
-  .portfolio-section { padding: 48px 40px 80px; max-width: 1280px; margin: 0 auto; }
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 28px;
-  }
-  @media (max-width: 768px) {
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .portfolio-section { padding: 32px 20px 60px; }
-    .filters { padding: 16px 20px; }
-    .hero { padding: 50px 20px 40px; }
-  }
-
-  /* ===== PROJECT CARD ===== */
-  .project-card {
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: transform 0.3s, box-shadow 0.3s;
-    background: var(--white);
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-  .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-  }
-  .project-card-img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    display: block;
-  }
-  .project-card-body { padding: 20px 24px 24px; }
-  .project-card-tag {
-    display: inline-block;
-    background: var(--bg-light);
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-  }
-  .project-card h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-  .project-card p {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-  }
-  .project-card-meta {
-    display: flex;
-    gap: 16px;
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-  .project-card-meta span { display: flex; align-items: center; gap: 4px; }
-  .project-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 14px;
-  }
-
-  /* ===== CTA SECTION ===== */
-  .cta-section {
-    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
-    color: var(--white);
-    text-align: center;
-    padding: 60px 40px;
-  }
-  .cta-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
-  .cta-section p { font-size: 16px; opacity: 0.85; margin-bottom: 24px; }
-  .cta-wa-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--green-wa);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 14px 32px;
-    border-radius: 30px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
-  }
-  .cta-wa-btn:hover { transform: scale(1.03); box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
-  .cta-wa-btn svg { width: 22px; height: 22px; }
-  .cta-micro { font-size: 13px; opacity: 0.65; margin-top: 10px; }
-
-  /* ===== FOOTER ===== */
-  .zh-footer {
-    background: var(--blue-dark);
-    color: var(--white);
-    text-align: center;
-    padding: 32px 40px;
-    font-size: 14px;
-    opacity: 0.7;
-  }
-  .zh-footer a { color: var(--gold); text-decoration: none; }
-
-  /* ===== FLOATING WA ===== */
-  .zh-wa-float {
-    position: fixed; bottom: 24px; right: 24px; z-index: 999;
-    display: flex; align-items: center; gap: 8px; text-decoration: none;
-  }
-  .zh-wa-float__btn {
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--green-wa); display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 12px rgba(37,211,102,0.35);
-    transition: transform 0.2s;
-    position: relative;
-  }
-  .zh-wa-float:hover .zh-wa-float__btn { transform: scale(1.08); }
-  .zh-wa-float__btn svg { width: 30px; height: 30px; fill: white; }
-  .zh-wa-float__pulse {
-    position: absolute; inset: -4px; border-radius: 50%;
-    border: 2px solid var(--green-wa); animation: waPulse 2s infinite;
-  }
-  @keyframes waPulse {
-    0% { transform: scale(1); opacity: 0.7; }
-    100% { transform: scale(1.4); opacity: 0; }
-  }
-  .zh-wa-float__label {
-    background: white; color: #333; font-size: 13px; font-weight: 500;
-    padding: 6px 12px; border-radius: 8px; box-shadow: var(--shadow);
-    white-space: nowrap;
-  }
-</style>
-    <link rel="stylesheet" href="/styles/nav-dropdown.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210">
 </head>
 <body>
 
 <!-- HEADER -->
-<header class="zh-header">
-  <div class="header-container">
-    <a href="/" class="logo"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/tGT0NBw0s46QQDWPfp3W/media/67531ed7d1a1319bcbad3551.png" alt="ZenHome" height="30"></a>
-    <button class="menu-toggle" aria-label="Menú">☰</button>
-    <nav>
+<!-- zh:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__fila">
+    <a class="cab__logo" href="/" aria-label="ZenHome, inicio"><img src="/img/logo-zenhome-azul.webp" alt="ZenHome" width="156" height="160"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
       <ul>
         <li><a href="/">Inicio</a></li>
-        <li class="nav-has-submenu"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
-                    <ul class="nav-submenu">
-                        <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
-                        <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
-                        <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
-                    </ul>
-                </li>
+        <li class="cab__sub"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
+          <ul>
+            <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
+            <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
+            <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
+          </ul>
+        </li>
         <li><a href="/closets-monterrey/">Closets</a></li>
         <li><a href="/proyectos/">Proyectos</a></li>
         <li><a href="/sobre-nosotros/">Nosotros</a></li>
@@ -448,43 +73,35 @@ nav ul {
         <li><a href="/contacto/">Contacto</a></li>
       </ul>
     </nav>
+    <a class="boton cab__cta" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotizaci%C3%B3n.">Cotizar</a>
+    <button class="cab__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
+<!-- /zh:cabecera -->
+<main id="contenido">
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-breadcrumb">
+<nav class="migas" aria-label="Ruta de navegación">
     <a href="/">Inicio</a> &rsaquo; <strong>Proyectos</strong>
-  </div>
+  </nav>
+<section class="hero hero--corto"><div class="hero-container">
   <h1>Nuestros Proyectos de Cocinas y Diseño Interior</h1>
-  <p>Cada proyecto cuenta una historia. Explora las transformaciones reales que hemos creado para familias en Monterrey y su zona metropolitana.</p>
-  <div class="hero-stats">
-    <div>
-      <div class="hero-stat-num">+300</div>
-      <div class="hero-stat-label">Cocinas entregadas</div>
-    </div>
-    <div>
-      <div class="hero-stat-num">7</div>
-      <div class="hero-stat-label">Municipios atendidos</div>
-    </div>
-    <div>
-      <div class="hero-stat-num">100%</div>
-      <div class="hero-stat-label">Clientes satisfechos</div>
-    </div>
-  </div>
-</section>
+  <p class="hero-subtitle">Cada proyecto cuenta una historia. Explora las transformaciones reales que hemos creado para familias en Monterrey y su zona metropolitana.</p>
+  
+<div class="datos"><div><b>+300</b>Cocinas entregadas</div><div><b>7</b>Municipios atendidos</div><div><b>4.4 ★</b>69 opiniones en Google</div></div></div></section>
 
 <!-- FILTERS -->
-<div class="filters">
-  <button class="filter-btn active" data-filter="all">Todos</button>
-  <button class="filter-btn" data-filter="cocina">Cocinas Integrales</button>
-  <button class="filter-btn" data-filter="closet">Clósets y Vestidores</button>
-  <button class="filter-btn" data-filter="interior">Diseño de Interiores</button>
-  <button class="filter-btn" data-filter="constructora">Constructoras</button>
+<div class="filters ancho" role="group" aria-label="Filtrar proyectos">
+  <button class="filter-btn active" type="button" aria-pressed="true" data-filter="all">Todos</button>
+  <button class="filter-btn" type="button" aria-pressed="false" data-filter="cocina">Cocinas Integrales</button>
+  <button class="filter-btn" type="button" aria-pressed="false" data-filter="closet">Clósets y Vestidores</button>
+  <button class="filter-btn" type="button" aria-pressed="false" data-filter="interior">Diseño de Interiores</button>
+  <button class="filter-btn" type="button" aria-pressed="false" data-filter="constructora">Constructoras</button>
 </div>
 
 <!-- PORTFOLIO GRID -->
-<section class="portfolio-section">
+<section class="portfolio-section ancho">
+  <p class="portfolio-vacio" role="status" hidden>Todavía no publicamos proyectos de este tipo. <a href="/contacto/">Pregúntanos</a> y te mostramos trabajos similares.</p>
   <div class="portfolio-grid" id="portfolio-grid">
 
     <!-- PROYECTO 1 — CTA WhatsApp -->
@@ -495,7 +112,7 @@ nav ul {
         <h2>Cocina Moderna con Isla Central</h2>
         <p>Rediseño completo de cocina con isla, acabados en cuarzo blanco y madera de encino. Espacio abierto integrado al comedor.</p>
         <div class="project-card-meta">
-          <span>📍 San Pedro Garza García</span>
+          <span>San Pedro Garza García</span>
         </div>
         <div class="project-card-cta">Cotizar similar por WhatsApp →</div>
       </div>
@@ -509,7 +126,7 @@ nav ul {
         <h2>Cocina Minimalista en Blanco y Acero</h2>
         <p>Diseño limpio con líneas rectas, gabinetes sin jaladores y electrodomésticos integrados en acabado acero inoxidable.</p>
         <div class="project-card-meta">
-          <span>📍 Guadalupe, N.L.</span>
+          <span>Guadalupe, N.L.</span>
         </div>
         <div class="project-card-cta">Cotizar similar por WhatsApp →</div>
       </div>
@@ -523,7 +140,7 @@ nav ul {
         <h2>Vestidor Walk-in a la Medida</h2>
         <p>Vestidor completo con iluminación LED integrada, cajones organizadores y espacio para accesorios. Acabado en melamina gris oscuro.</p>
         <div class="project-card-meta">
-          <span>📍 Cumbres, Monterrey</span>
+          <span>Cumbres, Monterrey</span>
         </div>
         <div class="project-card-cta">Cotizar similar por WhatsApp →</div>
       </div>
@@ -538,31 +155,66 @@ nav ul {
 </section>
 
 <!-- CTA FINAL -->
-<section class="cta-section">
+<section class="cierre"><div class="ancho">
   <h2>¿Listo para transformar tu espacio?</h2>
   <p>Cuéntanos sobre tu proyecto y recibe una cotización personalizada sin compromiso.</p>
-  <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20portafolio%20y%20me%20interesa%20una%20cotización%20para%20mi%20proyecto." class="cta-wa-btn" target="_blank" rel="noopener"
+  <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20portafolio%20y%20me%20interesa%20una%20cotización%20para%20mi%20proyecto." class="boton" target="_blank" rel="noopener"
      onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'portafolio_cta'});">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.318-.726-6.003-1.956l-.42-.317-2.65.889.889-2.65-.317-.42A9.956 9.956 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
     Cotiza tu proyecto por WhatsApp
   </a>
-  <div class="cta-micro">Respuesta rápida · Sin compromiso</div>
-</section>
+  <p class="nota">Respuesta rápida · Sin compromiso</p>
+</div></section>
 
 <!-- FOOTER -->
-<footer class="zh-footer">
-  <p>&copy; 2026 <a href="/">ZenHome</a> · Cocinas Integrales y Diseño de Interiores en Monterrey</p>
+</main>
+<!-- zh:pie -->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__cols">
+      <div>
+        <img class="pie__logo" src="/img/logo-zenhome-blanco.webp" alt="ZenHome" width="156" height="160" loading="lazy">
+        <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
+        <p>Teléfono: <a href="tel:+528115269496">+52 811 526 9496</a><br>WhatsApp: <a href="https://wa.me/528115269496">811 526 9496</a><br><a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/cocinas-integrales-monterrey/">Cocinas integrales</a></li>
+          <li><a href="/closets-monterrey/">Clósets y vestidores</a></li>
+          <li><a href="/diseno-interiores-monterrey/">Diseño de interiores</a></li>
+          <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
+          <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
+          <li><a href="/servicios/">Todos los servicios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conoce más</h3>
+        <ul>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Guía de precios</a></li>
+          <li><a href="/materiales-cocina-integral-monterrey/">Guía de materiales</a></li>
+          <li><a href="/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Showrooms, con cita</h3>
+        <p>Plaza Tauro: C. Tauro 206, Linda Vista, 67129 Guadalupe, N.L.</p>
+        <p>Plaza Alena Sur: Pedro Martínez, Col. Nuevo Repueblo, 64700 Monterrey, N.L.</p>
+        <p>Lunes a domingo, 10:00 a 22:00</p>
+        <p><a href="https://www.facebook.com/ZenHomeMx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/zenhomemx" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@zenhome8" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="pie__legal"><span>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a></div>
+  </div>
 </footer>
+<script src="/styles/zenhome.js?v=20261210" defer></script>
+<!-- /zh:pie -->
 
 <!-- FLOATING WHATSAPP -->
-<a class="zh-wa-float" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20portafolio%20y%20me%20interesa%20una%20cotización." target="_blank" rel="noopener"
-   onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'portafolio_float'});">
-  <div class="zh-wa-float__btn">
-    <div class="zh-wa-float__pulse"></div>
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.318-.726-6.003-1.956l-.42-.317-2.65.889.889-2.65-.317-.42A9.956 9.956 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-  </div>
-  <span class="zh-wa-float__label">Cotiza gratis</span>
-</a>
+<a class="wa-flotante" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20portafolio%20y%20me%20interesa%20una%20cotización." onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'portafolio_float'});"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Cotiza por WhatsApp</a>
 
 <!-- FILTER JS -->
 <script>
@@ -571,8 +223,8 @@ nav ul {
   var cards = document.querySelectorAll('.project-card');
   btns.forEach(function(btn){
     btn.addEventListener('click', function(){
-      btns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
+      btns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
       var filter = btn.getAttribute('data-filter');
       cards.forEach(function(card){
         if (filter === 'all' || card.getAttribute('data-category') === filter) {
@@ -581,39 +233,15 @@ nav ul {
           card.style.display = 'none';
         }
       });
+      document.querySelector('.portfolio-vacio').hidden = Array.prototype.some.call(cards, function(c){ return c.style.display !== 'none'; });
       gtag('event','filter_portfolio',{event_category:'engagement',event_label:filter});
     });
   });
 })();
 </script>
 
-
     <!-- HAMBURGER MENU SCRIPT -->
-    <script>
-    (function() {
-        var btn = document.querySelector('.menu-toggle');
-        if (!btn) return;
-        var menu = document.querySelector('nav ul');
-        if (!menu) return;
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            menu.classList.toggle('open');
-        });
-        // Close menu when clicking a link
-        menu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                menu.classList.remove('open');
-            });
-        });
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!btn.contains(e.target) && !menu.contains(e.target)) {
-                menu.classList.remove('open');
-            }
-        });
-    })();
-    </script>
+    
 <script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
 </script>

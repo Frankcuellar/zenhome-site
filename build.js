@@ -264,7 +264,7 @@ function projectCardHtml(p) {
         <h2>${escapeHtml(p.title)}</h2>
         <p>${escapeHtml(p.description || '')}</p>
         <div class="project-card-meta">
-          <span>📍 ${escapeHtml(p.location || '')}</span>
+          <span>${escapeHtml(p.location || '')}</span>
         </div>
         <div class="project-card-cta">Ver proyecto completo →</div>
       </div>

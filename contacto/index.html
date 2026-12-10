@@ -14,9 +14,6 @@
     <link rel="canonical" href="https://zenhome.com.mx/contacto/">
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JSYYXX8Z2K"></script>
@@ -60,802 +57,175 @@
                 "addressCountry": "MX"
             }
         ],
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "09:00",
-                "closes": "18:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Saturday",
-                "opens": "10:00",
-                "closes": "14:00"
-            }
-        ],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}],
         "sameAs": ["https://wa.me/528115269496"]
     }
     </script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #37ca37;
-            --secondary: #188bf6;
-            --dark: #0E182C;
-            --light-bg: #f8f9fa;
-            --border-color: #e0e0e0;
-            --text-dark: #1a1a1a;
-            --text-muted: #666;
-        }
-
-        body {
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: #fff;
-        }
-
-        /* Header/Navigation */
-        header {
-            background-color: #184ac6;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 30px;
-            width: auto;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* ========== MOBILE HAMBURGER MENU ========== */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.8rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            line-height: 1;
-            z-index: 101;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block !important;
-            }
-
-            .header-container {
-                position: relative;
-                padding: 1rem;
-            }
-
-            nav ul {
-                display: none !important;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 0.5rem 1.5rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                z-index: 100;
-                list-style: none;
-            }
-
-            nav ul.open {
-                display: flex !important;
-            }
-
-            nav ul li {
-                padding: 0.75rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            nav a {
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo img {
-                height: 24px;
-            }
-        }
-/* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--dark) 0%, rgba(14, 24, 44, 0.9) 100%);
-            color: #fff;
-            padding: 6rem 2rem;
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #e0e0e0;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Contact Methods Section */
-        .contact-methods {
-            margin-bottom: 5rem;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--dark);
-        }
-
-        .methods-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .contact-card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            border: 2px solid var(--border-color);
-            transition: all 0.3s;
-        }
-
-        .contact-card.primary {
-            border-color: var(--primary);
-            box-shadow: 0 8px 24px rgba(55, 202, 55, 0.15);
-            transform: scale(1.05);
-        }
-
-        .contact-card:hover:not(.primary) {
-            border-color: var(--secondary);
-            box-shadow: 0 8px 24px rgba(24, 139, 246, 0.1);
-        }
-
-        .contact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-card h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .contact-card p {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .contact-value {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 1.5rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.875rem 1.75rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background-color: #2ba82b;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(55, 202, 55, 0.3);
-        }
-
-        .btn-secondary {
-            background-color: var(--secondary);
-            color: #fff;
-        }
-
-        .btn-secondary:hover {
-            background-color: #0a7ec5;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            border: 2px solid var(--secondary);
-            color: var(--secondary);
-            background-color: transparent;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--secondary);
-            color: #fff;
-        }
-
-        /* Offices Section */
-        .offices-section {
-            margin-bottom: 5rem;
-            padding-bottom: 3rem;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        .offices-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .office-card {
-            background: var(--light-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s;
-        }
-
-        .office-card:hover {
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            transform: translateY(-4px);
-        }
-
-        .office-map {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-        }
-
-        .office-map iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .office-info {
-            padding: 2rem;
-        }
-
-        .office-info h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--dark);
-        }
-
-        .office-info p {
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .office-address {
-            font-weight: 500;
-            color: var(--dark);
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* Business Hours */
-        .hours-section {
-            background: var(--light-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 4rem;
-            border-left: 4px solid var(--primary);
-        }
-
-        .hours-section h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
-        }
-
-        .hours-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .hour-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.75rem 0;
-        }
-
-        .hour-day {
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .hour-time {
-            color: var(--text-muted);
-        }
-
-        /* Quick Links Section */
-        .services-section {
-            margin-bottom: 5rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: linear-gradient(135deg, rgba(55, 202, 55, 0.05), rgba(24, 139, 246, 0.05));
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-            border: 2px solid var(--border-color);
-            transition: all 0.3s;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .service-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 8px 24px rgba(55, 202, 55, 0.15);
-            transform: translateY(-4px);
-        }
-
-        .service-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-card .btn {
-            margin-top: auto;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: #fff;
-            padding: 3rem 2rem 1.5rem;
-            margin-top: 5rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .footer-section p {
-            font-size: 0.9rem;
-            color: #ccc;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: block;
-            margin-bottom: 0.5rem;
-            transition: color 0.3s;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 2rem;
-            text-align: center;
-            color: #aaa;
-            font-size: 0.9rem;
-        }
-
-        /* WhatsApp Floating Button */
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 60px;
-            height: 60px;
-            background-color: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #fff;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
-            transition: all 0.3s;
-            z-index: 1000;
-        }
-
-        .whatsapp-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 1rem 2rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            }
-
-            nav ul.open {
-                display: flex;
-            }
-
-            nav ul li {
-                padding: 0.8rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            .header-container {
-                position: relative;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .contact-card.primary {
-                transform: scale(1);
-            }
-
-            .methods-grid,
-            .offices-grid,
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hours-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .whatsapp-btn {
-                bottom: 1.5rem;
-                right: 1.5rem;
-                width: 56px;
-                height: 56px;
-                font-size: 1.5rem;
-            }
-
-            .container {
-                padding: 0 1rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                padding: 3rem 1rem;
-            }
-
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-
-            .contact-card {
-                padding: 1.5rem 1rem;
-            }
-
-            nav a {
-                margin: 0.25rem;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="/styles/nav-dropdown.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210">
 </head>
 <body>
     <!-- Header/Navigation -->
-    <header>
-        <div class="header-container">
-            <a href="/" class="logo"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/tGT0NBw0s46QQDWPfp3W/media/67531ed7d1a1319bcbad3551.png" alt="ZenHome" height="30"></a>
-            <button class="menu-toggle" aria-label="Menú">☰</button>
-            <nav>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li class="nav-has-submenu"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
-                    <ul class="nav-submenu">
-                        <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
-                        <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
-                        <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
-                    </ul>
-                </li>
-                    <li><a href="/closets-monterrey/">Closets</a></li>
-                    <li><a href="/proyectos/">Proyectos</a></li>
-                    <li><a href="/sobre-nosotros/">Nosotros</a></li>
-                    <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
-                    <li><a href="/contacto/">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <!-- zh:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__fila">
+    <a class="cab__logo" href="/" aria-label="ZenHome, inicio"><img src="/img/logo-zenhome-azul.webp" alt="ZenHome" width="156" height="160"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li class="cab__sub"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
+          <ul>
+            <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
+            <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
+            <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
+          </ul>
+        </li>
+        <li><a href="/closets-monterrey/">Closets</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
+        <li><a href="/sobre-nosotros/">Nosotros</a></li>
+        <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="boton cab__cta" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotizaci%C3%B3n.">Cotizar</a>
+    <button class="cab__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<!-- /zh:cabecera -->
+<main id="contenido">
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
+        <div class="hero-container">
             <h1>Contáctanos</h1>
-            <p>Respuesta en menos de 1 hora por WhatsApp</p>
+            <p class="hero-subtitle">Respuesta en menos de 1 hora por WhatsApp</p>
         </div>
     </section>
 
     <!-- Main Content -->
-    <main class="container">
+    
         <!-- Contact Methods -->
-        <section class="contact-methods">
+        <section class="seccion seccion--junta"><div class="section-container">
             <h2 class="section-title">Formas de Contacto</h2>
-            <div class="methods-grid">
+            <div class="medios">
                 <!-- WhatsApp -->
-                <div class="contact-card primary">
-                    <div class="contact-icon">💬</div>
+                <div class="contact-card">
                     <h3>WhatsApp</h3>
                     <p>Respuesta rápida y directa a tus mensajes. Nuestro equipo está disponible para atenderte.</p>
-                    <div class="contact-value">528115269496</div>
-                    <a href="https://wa.me/528115269496" class="btn btn-primary" target="_blank">Enviar Mensaje</a>
+                    <div class="contact-value">811 526 9496</div>
+                    <a href="https://wa.me/528115269496" class="boton" target="_blank" rel="noopener">Enviar Mensaje</a>
                 </div>
 
                 <!-- Teléfono -->
                 <div class="contact-card">
-                    <div class="contact-icon">📞</div>
                     <h3>Teléfono</h3>
                     <p>Llama directamente para consultas inmediatas sobre tu proyecto.</p>
                     <div class="contact-value">+52 811 526 9496</div>
-                    <a href="tel:+528115269496" class="btn btn-secondary">Llamar Ahora</a>
+                    <a href="tel:+528115269496" class="boton boton--linea">Llamar Ahora</a>
                 </div>
 
                 <!-- Email -->
                 <div class="contact-card">
-                    <div class="contact-icon">✉️</div>
                     <h3>Email</h3>
                     <p>Envía tus consultas y presupuestos por correo electrónico.</p>
                     <div class="contact-value">contacto@zenhome.com.mx</div>
-                    <a href="mailto:contacto@zenhome.com.mx" class="btn btn-outline">Enviar Email</a>
+                    <a href="mailto:contacto@zenhome.com.mx" class="boton boton--linea">Enviar Email</a>
                 </div>
             </div>
-        </section>
+        </div></section>
 
         <!-- Office Locations -->
-        <section class="offices-section">
+        <section class="seccion seccion--2"><div class="section-container">
             <h2 class="section-title">Nuestros Showrooms</h2>
-            <div class="offices-grid">
+            <div class="locales">
                 <!-- Oficina 1 -->
-                <div class="office-card">
-                    <div class="office-map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3594.2534567890!2d-100.27416!3d25.66667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662c5c5c5c5c5c5%3A0x0!2sC.%20Tauro%20206%2C%20Linda%20Vista%2C%20Guadalupe%2C%20NL!5e0!3m2!1ses!2smx!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                    <div class="office-info">
-                        <h3>Showroom Guadalupe (Plaza Tauro)</h3>
-                        <p><strong>Dirección:</strong></p>
-                        <div class="office-address">
-                            C. Tauro 206<br>
+                <div><h3>Showroom Guadalupe (Plaza Tauro)</h3><p>C. Tauro 206<br>
                             Linda Vista<br>
-                            Guadalupe, NL 67129
-                        </div>
-                    </div>
-                </div>
+                            Guadalupe, NL 67129</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=25.7037826,-100.2316602" target="_blank" rel="noopener">Cómo llegar</a></p><iframe title="Mapa del showroom de Guadalupe" loading="lazy" src="https://www.google.com/maps?q=25.7037826,-100.2316602&amp;z=16&amp;output=embed"></iframe></div>
 
                 <!-- Oficina 2 -->
-                <div class="office-card">
-                    <div class="office-map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.5432109876!2d-100.28888!3d25.63333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662d5d5d5d5d5d5%3A0x0!2sPedro%20Mart%C3%ADnez%2C%20Monterrey%2C%20NL!5e0!3m2!1ses!2smx!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                    <div class="office-info">
-                        <h3>Showroom Monterrey (Plaza Alena Sur, cerca del Tec)</h3>
-                        <p><strong>Dirección:</strong></p>
-                        <div class="office-address">
-                            Pedro Martínez<br>
+                <div><h3>Showroom Monterrey (Plaza Alena Sur, cerca del Tec)</h3><p>Pedro Martínez<br>
                             Nuevo Repueblo<br>
-                            Monterrey, NL 64700
-                        </div>
-                    </div>
-                </div>
+                            Monterrey, NL 64700</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=25.6617371,-100.2992824" target="_blank" rel="noopener">Cómo llegar</a></p><iframe title="Mapa del showroom de Monterrey" loading="lazy" src="https://www.google.com/maps?q=25.6617371,-100.2992824&amp;z=16&amp;output=embed"></iframe></div>
             </div>
-        </section>
+        </div></section>
 
         <!-- Business Hours -->
-        <section class="hours-section">
-            <h3>Horario de Atención</h3>
-            <div class="hours-grid">
-                <div>
-                    <div class="hour-item">
-                        <span class="hour-day">Lunes a Viernes</span>
-                        <span class="hour-time">09:00 - 18:00</span>
-                    </div>
-                    <div class="hour-item">
-                        <span class="hour-day">Sábado</span>
-                        <span class="hour-time">10:00 - 14:00</span>
-                    </div>
-                </div>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">
-                    <strong>Nota:</strong> Para consultas fuera de horario, envía tu mensaje por WhatsApp y te responderemos lo antes posible.
-                </p>
-            </div>
-        </section>
+        <section class="seccion"><div class="ancho lado"><h3 class="titulo">Horario de Atención</h3><div class="renglones"><div><p class="horario"><span>Lunes a domingo</span><b>10:00 a 22:00</b></p><p>Las visitas al showroom son con cita.</p></div><div><p><strong>Nota:</strong> Para consultas fuera de horario, envía tu mensaje por WhatsApp y te responderemos lo antes posible.</p></div></div></div></section>
 
         <!-- Quick Links to Services -->
-        <section class="services-section">
+        <section class="services services--clara"><div class="section-container">
             <h2 class="section-title">Conoce Nuestros Servicios</h2>
-            <div class="services-grid">
+            <div class="services-grid services-grid--tres">
                 <a href="/cocinas-integrales-monterrey/" class="service-card">
-                    <h3>🍳 Cocinas Integrales</h3>
+                    <h3>Cocinas Integrales</h3>
                     <p>Diseño y fabricación de cocinas personalizadas con los mejores materiales y acabados.</p>
-                    <button class="btn btn-primary">Ver Más</button>
                 </a>
 
                 <a href="/closets-monterrey/" class="service-card">
-                    <h3>🚪 Closets</h3>
+                    <h3>Closets</h3>
                     <p>Soluciones de almacenamiento elegantes y funcionales para tu hogar.</p>
-                    <button class="btn btn-primary">Ver Más</button>
                 </a>
 
                 <a href="/diseno-interiores-monterrey/" class="service-card">
-                    <h3>🎨 Diseño de Interiores</h3>
+                    <h3>Diseño de Interiores</h3>
                     <p>Transformamos tus espacios con diseño profesional y moderno.</p>
-                    <button class="btn btn-primary">Ver Más</button>
                 </a>
             </div>
-        </section>
-    </main>
+        </div></section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>ZenHome</h4>
-                <p>Especialistas en cocinas integrales, closets y diseño de interiores en Monterrey, Nuevo León.</p>
-            </div>
-            <div class="footer-section">
-                <h4>Contacto</h4>
-                <a href="tel:+528115269496">+52 811 526 9496</a>
-                <a href="https://wa.me/528115269496">WhatsApp</a>
-                <a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a>
-            </div>
-            <div class="footer-section">
-                <h4>Ubicaciones</h4>
-                <p>C. Tauro 206, Guadalupe, NL</p>
-                <p>Pedro Martínez, Monterrey, NL</p>
-            </div>
-            <div class="footer-section">
-                <h4>Navegación</h4>
-                <a href="/">Inicio</a>
-                <a href="/cocinas-integrales-monterrey/">Cocinas</a>
-                <a href="/closets-monterrey/">Closets</a>
-                <a href="/diseno-interiores-monterrey/">Diseño Interior</a>
-                <a href="/sobre-nosotros/">Nosotros</a>
-                <a href="/blog/5-errores-remodelar-cocina">Blog</a>
-                <a href="/proyectos/">Proyectos</a>
-            </div>
-            <div class="footer-section">
-                <h4>Por zona</h4>
-                <a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a>
-                <a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ZenHome. Todos los derechos reservados.</p>
-        </div>
-    </footer>
+    </main>
+<!-- zh:pie -->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__cols">
+      <div>
+        <img class="pie__logo" src="/img/logo-zenhome-blanco.webp" alt="ZenHome" width="156" height="160" loading="lazy">
+        <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
+        <p>Teléfono: <a href="tel:+528115269496">+52 811 526 9496</a><br>WhatsApp: <a href="https://wa.me/528115269496">811 526 9496</a><br><a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/cocinas-integrales-monterrey/">Cocinas integrales</a></li>
+          <li><a href="/closets-monterrey/">Clósets y vestidores</a></li>
+          <li><a href="/diseno-interiores-monterrey/">Diseño de interiores</a></li>
+          <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
+          <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
+          <li><a href="/servicios/">Todos los servicios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conoce más</h3>
+        <ul>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Guía de precios</a></li>
+          <li><a href="/materiales-cocina-integral-monterrey/">Guía de materiales</a></li>
+          <li><a href="/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Showrooms, con cita</h3>
+        <p>Plaza Tauro: C. Tauro 206, Linda Vista, 67129 Guadalupe, N.L.</p>
+        <p>Plaza Alena Sur: Pedro Martínez, Col. Nuevo Repueblo, 64700 Monterrey, N.L.</p>
+        <p>Lunes a domingo, 10:00 a 22:00</p>
+        <p><a href="https://www.facebook.com/ZenHomeMx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/zenhomemx" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@zenhome8" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="pie__legal"><span>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a></div>
+  </div>
+</footer>
+<script src="/styles/zenhome.js?v=20261210" defer></script>
+<!-- /zh:pie -->
 
     <!-- FAQ Schema -->
     <script type="application/ld+json">
@@ -900,36 +270,10 @@ nav ul {
     </script>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/528115269496" class="whatsapp-btn" target="_blank" title="Contáctanos por WhatsApp" aria-label="Abrir WhatsApp">
-        💬
-    </a>
+    <a class="wa-flotante" href="https://wa.me/528115269496"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Cotiza por WhatsApp</a>
 
     <!-- HAMBURGER MENU SCRIPT -->
-    <script>
-    (function() {
-        var btn = document.querySelector('.menu-toggle');
-        if (!btn) return;
-        var menu = document.querySelector('nav ul');
-        if (!menu) return;
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            menu.classList.toggle('open');
-        });
-        // Close menu when clicking a link
-        menu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                menu.classList.remove('open');
-            });
-        });
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!btn.contains(e.target) && !menu.contains(e.target)) {
-                menu.classList.remove('open');
-            }
-        });
-    })();
-    </script>
+    
 <script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
 </script>
