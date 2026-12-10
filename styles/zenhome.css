@@ -375,3 +375,6 @@ body { overflow-x: clip; }
 .migas a, .seo-links a { color: var(--acento); } .section-testimonial + .related { padding-top: clamp(3rem, 6vw, 5rem); }
 /* Textos largos seguidos: alternan fondo como la landing */
 main > .texto:nth-of-type(odd) { background: var(--fondo-2); } .texto p + .boton, .texto p + .cta-button { margin-top: 1.2rem; justify-self: start; } p + .galeria { margin-top: 1.8rem; }
+/* Reseñas generales de Google en páginas de proyecto */
+.opiniones { margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(1.6rem, 4vw, 3rem); border-radius: var(--radio); background: var(--noche); color: #e8ecf6; --tinta: #fff; --acento: var(--dorado); } .opiniones h2 { color: #fff; } .opiniones > p { margin-top: .6rem; color: #b9c1d6; }
+@media (min-width: 1000px) { .opiniones .resenas { grid-auto-columns: calc((100% - 2.4rem) / 3); } }

@@ -367,7 +367,19 @@ ${antesHtml}
     'cocina-integral-remodelacion-confianza', // Claudia Alvarado
     'disenamos-y-fabricamos-una-cocina-integral-elegante-calida-y-acogedora', // Sonia
   ]
-  if (p.testimonial?.quote && !SIN_FUENTE.includes(p.slug?.current)) {
+  if (SIN_FUENTE.includes(p.slug?.current)) {
+    // Reseñas generales de ZenHome en Google; no son del cliente de este proyecto
+    testimonialSection = `
+  <section class="section-testimonial opiniones">
+    <h2>Opiniones de clientes de ZenHome</h2>
+    <p>Reseñas generales en Google, de distintos clientes y proyectos.</p>
+    <ul class="resenas" tabindex="0" aria-label="Reseñas de clientes; desliza para ver más">
+<li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Desde el primer momento, supimos que estábamos en buenas manos. Nos invitaron a sus instalaciones, y fue genial poder ver de cerca la calidad de sus productos y conocer al equipo. […]»</blockquote><figcaption><b>Nina R.</b> · Reseña en Google</figcaption></figure></li>
+<li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma […]»</blockquote><figcaption><b>Sergio G.</b> · Reseña en Google</figcaption></figure></li>
+<li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Zen Home fue la mejor decisión que pudimos tomar. La atención al cliente es eficaz y precisa. Hay mucha flexibilidad en cuanto al diseño de tu cocina. Nos resolvieron todas nuestras dudas, actuaron en tiempo, y la verdad el resultado que nos dieron fue mayor que el esperado. […]»</blockquote><figcaption><b>Aidee A.</b> · Reseña en Google</figcaption></figure></li>
+</ul>
+  </section>`
+  } else if (p.testimonial?.quote) {
     const rating = p.testimonial.rating || 5
     const stars = '\u2605'.repeat(rating) + '\u2606'.repeat(5 - rating)
     testimonialSection = `
