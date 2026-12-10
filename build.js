@@ -493,7 +493,7 @@ ${antesHtml}
 
 ${marco('cabecera')}
 <main id="contenido">
-<nav class="migas" aria-label="Ruta de navegación">
+<nav class="migas migas--noche" aria-label="Ruta de navegación">
   <a href="/">Inicio</a> &rsaquo; <a href="/proyectos/">Proyectos</a> &rsaquo; <strong>${escapeHtml(p.title)}</strong>
 </nav>
 
