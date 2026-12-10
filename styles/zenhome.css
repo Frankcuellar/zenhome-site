@@ -42,7 +42,7 @@ p { text-wrap: pretty; }
 .nota { margin-top: .9rem; font-size: .9rem; color: var(--suave); }
 
 /* Cabecera */
-.cab { position: sticky; top: 0; z-index: 100; background: rgba(247, 246, 242, .96); border-bottom: 1px solid var(--linea); }
+.cab { position: sticky; top: 0; z-index: 100; background: var(--fondo); border-bottom: 1px solid var(--linea); }
 .cab__fila { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; min-height: 76px; display: flex; align-items: center; gap: 1.5rem; }
 .cab__logo { margin-right: auto; flex: none; }
 .cab__logo img { height: 64px; width: auto; mix-blend-mode: multiply; }
@@ -331,4 +331,22 @@ a.service-card { display: block; color: inherit; text-decoration: none; } a.serv
 
 @media (min-width: 900px) { .cross-links-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 .cross-links-title + .section-subtitle { margin-top: calc(clamp(2rem, 4vw, 3.2rem) * -1 + 1.2rem); }
-.portfolio-vacio { padding-block: 2rem 4rem; font-size: 1.2rem; color: var(--noche); }
+.portfolio-vacio { padding-block: 2rem 4rem; font-size: 1.2rem; color: var(--noche); } .portfolio-vacio .boton { margin-top: 1.4rem; }
+
+/* Proyectos de zona: relato, antes y después (Apodaca y Guadalupe) */
+.caso { display: grid; gap: 1.5rem; padding-block: clamp(2.2rem, 5vw, 4rem); border-top: 1px solid var(--linea); }
+.caso__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); }
+.caso__texto h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.2; }
+.caso__texto p { margin-top: 1rem; color: var(--suave); max-width: 60ch; } .caso__texto .caso__meta { margin-top: .7rem; color: var(--noche); font-size: .95rem; }
+.caso__pares h4 { margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600; color: var(--noche); }
+.caso__pares > div { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.caso__pares figure { position: relative; } .caso__pares img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radio) * .7); }
+.caso__pares figcaption { position: absolute; top: .6rem; left: .6rem; background: rgba(12, 23, 51, .8); color: #fff; font-size: .8rem; padding: .2rem .7rem; border-radius: 99px; }
+@media (max-width: 899px) { .caso__pares figure:last-child:nth-child(odd) { grid-column: 1 / -1; } .caso__pares figure:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; } }
+.caso + .section-title { margin-top: clamp(3rem, 7vw, 5rem); }
+.galeria + .acciones, .caso + .acciones { margin-top: 2.5rem; }
+@media (min-width: 900px) {
+  .caso { grid-template-columns: 7fr 5fr; gap: 2.5rem clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  .caso:nth-of-type(even) .caso__foto { order: 2; } .caso__pares { grid-column: 1 / -1; order: 3; }
+  .caso__pares > div { grid-template-columns: repeat(var(--n, 4), 1fr); } .caso__pares img { aspect-ratio: auto; height: clamp(200px, 20vw, 290px); }
+}

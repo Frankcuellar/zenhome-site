@@ -361,7 +361,13 @@ ${antesHtml}
   // Testimonial (visible en la página; NO va al JSON-LD: Google no acepta
   // "review" dentro de Article — causaba error de Review snippets en GSC)
   let testimonialSection = ''
-  if (p.testimonial?.quote) {
+  const SIN_FUENTE = [
+    'cocina-integral-apodaca-confianza', // Venecia y Alejandro
+    'cocina-integral-fabricada-en-juarez-n-l-cuando-el-problema-es-la-confianza', // Gabriela Martinez
+    'cocina-integral-remodelacion-confianza', // Claudia Alvarado
+    'disenamos-y-fabricamos-una-cocina-integral-elegante-calida-y-acogedora', // Sonia
+  ]
+  if (p.testimonial?.quote && !SIN_FUENTE.includes(p.slug?.current)) {
     const rating = p.testimonial.rating || 5
     const stars = '\u2605'.repeat(rating) + '\u2606'.repeat(5 - rating)
     testimonialSection = `
@@ -570,7 +576,7 @@ ${relatedHtml}
 ${marco('pie')}
 
 <a class="wa-flotante" href="https://wa.me/528115269496?text=${waHero}" target="_blank" rel="noopener"
-   onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'floating_wa_${slug}'});">${WA_SVG}Cotiza gratis</a>
+   onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'floating_wa_${slug}'});">${WA_SVG}Cotiza por WhatsApp</a>
 
 ${hasGallery ? `<!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotos del proyecto">
@@ -641,7 +647,7 @@ async function build() {
   // Sin esto, un draft a medias (con published==true) se filtra al build y
   // genera un slug "duplicado" del documento publicado.
   const query = `*[_type == "project" && published == true && !(_id in path("drafts.**"))] | order(featured desc, deliveryDate desc) {
-    _id, title, slug, category, location, deliveryDate, duration,
+    _id, _updatedAt, title, slug, category, location, deliveryDate, duration,
     heroImage, description, challenge, solution, specs, gallery,
     videoUrl, testimonial, published, featured,
     materials, style, zone, result, seoTitle, seoDescription
@@ -814,15 +820,21 @@ async function build() {
     { loc: 'https://zenhome.com.mx/sobre-nosotros/', changefreq: 'monthly', priority: '0.6' },
     { loc: 'https://zenhome.com.mx/blog/', changefreq: 'weekly', priority: '0.7' },
     { loc: 'https://zenhome.com.mx/blog/5-errores-remodelar-cocina', changefreq: 'monthly', priority: '0.7' },
+    { loc: 'https://zenhome.com.mx/aviso-de-privacidad/', changefreq: 'yearly', priority: '0.3' },
   ]
+  // lastmod real: la fecha que cada página fija trae en <!-- actualizado: AAAA-MM-DD -->. Sin marca, sin lastmod.
+  for (const u of sitemapUrls) {
+    const ruta = u.loc.replace('https://zenhome.com.mx/', '')
+    const archivo = path.resolve(__dirname, ruta === '' || ruta.endsWith('/') ? `${ruta}index.html` : `${ruta}.html`)
+    const marca = fs.existsSync(archivo) && fs.readFileSync(archivo, 'utf-8').match(/<!-- actualizado: (\d{4}-\d{2}-\d{2}) -->/)
+    if (marca) u.lastmod = marca[1]
+  }
   const seenSlugs = new Set()
   for (const project of projects) {
     const s = project.slug?.current
     if (!s || seenSlugs.has(s)) continue  // skip duplicates
     seenSlugs.add(s)
-    let lastmod = project.deliveryDate
-      ? new Date(project.deliveryDate).toISOString().split('T')[0]
-      : today
+    let lastmod = new Date(project._updatedAt).toLocaleDateString('en-CA', { timeZone: 'America/Monterrey' })
     // Cap lastmod to today — no future dates in sitemap
     if (lastmod > today) lastmod = today
     sitemapUrls.push({

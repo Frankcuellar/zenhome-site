@@ -238,7 +238,7 @@
                 "name": "¿Cuál es el horario de atención de ZenHome?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Atendemos de lunes a viernes de 9:00 a 18:00 hrs y sábados de 10:00 a 14:00 hrs. Por WhatsApp respondemos en menos de 1 hora durante horario laboral."
+                    "text": "Atendemos de lunes a domingo de 10:00 a 22:00. Las visitas al showroom son con cita. Por WhatsApp respondemos en menos de 1 hora durante horario laboral."
                 }
             },
             {
@@ -277,5 +277,6 @@
 <script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
 </script>
+<!-- actualizado: 2026-12-10 -->
 </body>
 </html>
