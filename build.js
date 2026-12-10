@@ -244,6 +244,14 @@ function formatDate(dateStr) {
   return `${months[d.getMonth()]} ${d.getFullYear()}`
 }
 
+// ─── Cabecera y pie compartidos: la portada es la fuente única ───
+const PORTADA = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8')
+function marco(nombre) {
+  const m = PORTADA.match(new RegExp(`<!-- zh:${nombre} -->[\\s\\S]*?<!-- /zh:${nombre} -->`))
+  if (!m) throw new Error(`index.html no tiene el bloque zh:${nombre}`)
+  return m[0]
+}
+
 // ─── Templates ───
 function projectCardHtml(p) {
   const img = imageUrl(p.heroImage, 600)
@@ -313,7 +321,7 @@ function projectPageHtml(p, relatedProjects) {
   function gridFigure(img, lbIndex) {
     const alt = escapeHtml(img.caption || `${catLabel} - ${p.title}`)
     const badge = PHASE_BADGE[img._phase] ? `<span class="g-badge">${PHASE_BADGE[img._phase]}</span>` : ''
-    return `        <figure class="g-cell">${badge}<img src="${imageUrl(img, 800)}" alt="${alt}" loading="lazy" onclick="openLightbox(${lbIndex})"/></figure>`
+    return `        <figure class="g-cell">${badge}<button type="button" onclick="openLightbox(${lbIndex})"><img src="${imageUrl(img, 800)}" alt="${alt}" loading="lazy"/></button></figure>`
   }
   let _lbi = 1 // índice 0 = principal
   const despuesHtml = despuesGrid.map((img) => gridFigure(img, _lbi++)).join('\n')
@@ -321,7 +329,7 @@ function projectPageHtml(p, relatedProjects) {
   const nFotoTxt = (n) => `· ${n} ${n === 1 ? 'foto' : 'fotos'}`
   const principalAlt = escapeHtml((principal && principal.caption) || `${catLabel} terminada - ${p.title}`)
   const galleryHtml = hasGallery ? `
-  <figure class="g-hero"><img src="${imageUrl(principal, 1200)}" alt="${principalAlt}" loading="lazy" onclick="openLightbox(0)"/></figure>
+  ${lightboxImgs.length > 1 && p.heroImage ? '' : `<figure class="g-hero"><button type="button" onclick="openLightbox(0)"><img src="${imageUrl(principal, 1200)}" alt="${principalAlt}" loading="lazy"/></button></figure>`}
   ${despuesHtml ? `<div class="g-block-label">El resultado <span class="g-count">${nFotoTxt(despuesGrid.length)}</span></div>
   <div class="g-grid">
 ${despuesHtml}
@@ -358,7 +366,7 @@ ${antesHtml}
     const stars = '\u2605'.repeat(rating) + '\u2606'.repeat(5 - rating)
     testimonialSection = `
   <section class="section-testimonial">
-    <div class="testimonial">
+    <div class="testimonio">
       <div class="stars">${stars}</div>
       <blockquote>\u201C${escapeHtml(p.testimonial.quote)}\u201D</blockquote>
       <cite>\u2014 ${escapeHtml(p.testimonial.author || 'Cliente ZenHome')}</cite>
@@ -380,6 +388,12 @@ ${antesHtml}
   const zoneTags = p.zone
     ? `<span class="seo-tag">${escapeHtml(prettyTag(p.zone))}</span>` : ''
   const hasTags = materialTags || styleTags || zoneTags
+
+  const tagsHtml = hasTags ? `<div class="tags-section">
+    ${materialTags ? `<div class="tags-group"><div class="tags-group-label">Materiales</div>${materialTags}</div>` : ''}
+    ${styleTags ? `<div class="tags-group"><div class="tags-group-label">Estilo</div>${styleTags}</div>` : ''}
+    ${zoneTags ? `<div class="tags-group"><div class="tags-group-label">Zona</div>${zoneTags}</div>` : ''}
+  </div>` : ''
 
   // Schema about entities
   const aboutEntities = [
@@ -442,7 +456,8 @@ ${antesHtml}
 <link rel="apple-touch-icon" href="/icon-192.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210"/>
 
 <script type="application/ld+json">
 {
@@ -467,249 +482,50 @@ ${antesHtml}
 }
 </script>
 
-<style>
-  :root {
-    --blue-dark: #000321; --blue: #0038FF; --blue-mid: #1542b0; --blue-light: #3668e5;
-    --bg-light: #e7edf9; --bg-soft: #F6F6FF; --bg-warm: #FAFAF7; --gold: #eddb7e;
-    --text: #0E182C; --text-muted: #8893A8; --white: #ffffff; --green-wa: #25D366;
-    --border: #e8ecf4; --radius: 12px; --radius-sm: 8px;
-    --shadow: 0 2px 8px rgba(0,3,33,0.08); --shadow-md: 0 4px 16px rgba(0,3,33,0.12);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Roboto', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; -webkit-font-smoothing: antialiased; }
-
-  /* ── Header ── */
-  .zh-header { background: var(--blue-dark); padding: 0 40px; height: 70px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-  .zh-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-size: 22px; font-weight: 700; }
-  .zh-logo img { height: 40px; width: auto; }
-  .zh-nav { display: flex; align-items: center; gap: 8px; }
-  .zh-nav a { color: var(--white); text-decoration: none; font-size: 14px; padding: 8px 16px; border-radius: 6px; transition: background 0.2s; }
-  .zh-nav a:hover, .zh-nav a.active { background: var(--blue-light); }
-  .zh-nav-cta { background: var(--gold) !important; color: var(--blue-dark) !important; font-weight: 500 !important; padding: 10px 20px !important; border-radius: 8px !important; display: flex; align-items: center; gap: 6px; }
-  .zh-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
-  .zh-hamburger span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; }
-  @media (max-width: 768px) {
-    .zh-header { padding: 0 20px; }
-    .zh-hamburger { display: block; }
-    .zh-nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--blue-dark); flex-direction: column; padding: 20px; gap: 4px; }
-    .zh-nav.open { display: flex; }
-    .zh-nav a { width: 100%; padding: 12px 16px; }
-  }
-
-  /* ── Breadcrumb ── */
-  .breadcrumb { padding: 16px 40px; font-size: 14px; color: var(--text-muted); background: var(--bg-soft); border-bottom: 1px solid var(--border); }
-  .breadcrumb a { color: var(--blue); text-decoration: none; }
-  .breadcrumb a:hover { text-decoration: underline; }
-  @media (max-width: 768px) { .breadcrumb { padding: 12px 20px; } }
-
-  /* ── Split Hero ── */
-  .split-hero { display: flex; gap: 40px; max-width: 1100px; margin: 0 auto; padding: 40px; align-items: center; }
-  .split-hero__info { flex: 1; min-width: 0; }
-  .split-hero__image { flex: 1.2; min-width: 0; }
-  .split-hero__image img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-md); display: block; }
-  .split-hero__tag { display: inline-block; background: var(--bg-light); color: var(--blue); font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
-  .split-hero h1 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; color: var(--blue-dark); }
-  .split-hero__meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
-  .split-hero__meta span { display: flex; align-items: center; gap: 5px; }
-  .split-hero__desc { font-size: 16px; color: var(--text); margin-bottom: 24px; line-height: 1.7; }
-  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--green-wa); color: var(--white); text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 28px; border-radius: 30px; box-shadow: 0 4px 16px rgba(37,211,102,0.3); transition: transform 0.2s; }
-  .hero-cta:hover { transform: scale(1.03); }
-  .hero-cta svg { width: 18px; height: 18px; }
-  @media (max-width: 768px) {
-    .split-hero { flex-direction: column-reverse; padding: 24px 20px; gap: 24px; }
-  }
-
-  /* ── Article body ── */
-  .article { max-width: 860px; margin: 0 auto; padding: 0 40px 40px; }
-  @media (max-width: 768px) { .article { padding: 0 20px 24px; } }
-  .article h2 { font-size: 22px; font-weight: 700; margin: 36px 0 14px; color: var(--blue-dark); }
-  .article p { margin-bottom: 16px; font-size: 16px; }
-
-  /* ── Challenge block ── */
-  .challenge-block { background: var(--bg-warm); border-left: 4px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 24px 28px; margin: 24px 0; }
-  .challenge-block p { margin: 0; }
-
-  /* ── Specs grid ── */
-  .specs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 20px 0 32px; }
-  .spec-card { background: var(--bg-soft); border-radius: var(--radius-sm); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-  .spec-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
-  .spec-value { font-size: 16px; font-weight: 600; color: var(--blue-dark); }
-
-  /* ── Gallery v2 (principal + resultado + antes/proceso) ── */
-  .gallery-v2 { margin: 20px 0 36px; }
-  .g-hero { margin: 0 0 8px; }
-  .g-hero img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-md); display: block; cursor: pointer; }
-  .g-block-label { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text); margin: 30px 0 14px; }
-  .g-block-label::before { content: ""; width: 26px; height: 3px; background: var(--gold); border-radius: 2px; }
-  .g-block-label .g-count { color: var(--text-muted); font-weight: 500; letter-spacing: 0; }
-  .g-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .g-cell { margin: 0; position: relative; }
-  .g-cell img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s; display: block; }
-  .g-cell img:hover { transform: scale(1.02); }
-  .g-badge { position: absolute; top: 8px; left: 8px; background: rgba(14,24,44,0.72); color: #fff; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 6px; }
-  .g-divider { height: 1px; background: var(--border); margin: 38px 0 0; }
-  .g-antes-note { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; }
-  @media (max-width: 600px) {
-    .g-grid { grid-template-columns: repeat(2, 1fr); }
-    .g-hero img { aspect-ratio: 4 / 3; }
-  }
-
-  /* ── Lightbox ── */
-  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; align-items: center; justify-content: center; }
-  .lightbox.active { display: flex; }
-  .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; object-fit: contain; }
-  .lightbox-close { position: absolute; top: 20px; right: 24px; color: white; font-size: 32px; cursor: pointer; background: none; border: none; z-index: 10; }
-  .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); color: white; font-size: 40px; cursor: pointer; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-  .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
-  .lightbox-prev { left: 16px; }
-  .lightbox-next { right: 16px; }
-
-  /* ── Video ── */
-  .section-video { margin: 36px 0; }
-  .video-intro { font-size: 15px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
-  .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius); margin: 0 0 36px; box-shadow: var(--shadow-md); }
-  .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-  /* ── Tags ── */
-  .tags-section { margin: 32px 0; }
-  .tags-group { margin-bottom: 12px; }
-  .tags-group-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 6px; }
-  .seo-tag { display: inline-block; background: var(--bg-light); color: var(--blue); font-size: 13px; font-weight: 500; padding: 4px 14px; border-radius: 14px; margin: 3px 4px 3px 0; text-transform: capitalize; cursor: default; }
-
-  /* ── Testimonial ── */
-  .testimonial { background: var(--bg-light); border-radius: var(--radius); padding: 28px; margin: 32px 0; border-left: 4px solid var(--blue); }
-  .testimonial blockquote { font-size: 16px; font-style: italic; margin-bottom: 10px; }
-  .testimonial cite { font-size: 14px; color: var(--text-muted); font-style: normal; font-weight: 600; }
-  .testimonial .stars { color: #f59e0b; font-size: 18px; margin-bottom: 8px; }
-
-  /* ── Result ── */
-  .section-result { background: var(--bg-soft); border-radius: var(--radius); padding: 28px; margin: 32px 0; }
-  .section-result h2 { margin-top: 0; }
-
-  /* ── CTA inline ── */
-  .cta-inline { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); color: var(--white); border-radius: var(--radius); padding: 36px; text-align: center; margin: 40px 0; }
-  .cta-inline h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-  .cta-inline p { opacity: 0.85; margin-bottom: 20px; font-size: 15px; }
-  .cta-wa-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--green-wa); color: var(--white); text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 32px; border-radius: 30px; box-shadow: 0 4px 16px rgba(37,211,102,0.3); transition: transform 0.2s; }
-  .cta-wa-btn:hover { transform: scale(1.03); }
-  .cta-wa-btn svg { width: 20px; height: 20px; }
-  .cta-micro { font-size: 13px; opacity: 0.6; margin-top: 8px; }
-  .cta-mid { background: var(--bg-warm); border-radius: var(--radius); padding: 28px; text-align: center; margin: 36px 0; border: 1px solid var(--border); }
-  .cta-mid h3 { font-size: 20px; font-weight: 700; color: var(--blue-dark); margin-bottom: 12px; }
-
-  /* ── Related ── */
-  .related { margin: 48px 0 0; }
-  .related h2 { font-size: 22px; margin-bottom: 20px; }
-  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .related-card { text-decoration: none; color: inherit; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.2s; }
-  .related-card:hover { transform: translateY(-3px); }
-  .related-card img { width: 100%; height: 180px; object-fit: cover; }
-  .related-card-body { padding: 14px 16px; }
-  .related-tag { font-size: 11px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.3px; }
-  .related-card h3 { font-size: 15px; font-weight: 600; margin-top: 4px; }
-  .related-card p { font-size: 13px; color: var(--text-muted); }
-  @media (max-width: 768px) { .related-grid { grid-template-columns: 1fr; } }
-
-  /* ── SEO links footer ── */
-  .seo-links { background: var(--bg-soft); border-top: 1px solid var(--border); padding: 28px 0; margin-top: 48px; }
-  .seo-links__inner { max-width: 860px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
-  .seo-links a { color: var(--blue); text-decoration: none; font-size: 14px; font-weight: 500; }
-  .seo-links a:hover { text-decoration: underline; }
-  @media (max-width: 768px) { .seo-links__inner { padding: 0 20px; gap: 16px; } }
-
-  /* ── Footer ── */
-  .zh-footer { background: var(--blue-dark); color: var(--white); text-align: center; padding: 32px 40px; font-size: 14px; opacity: 0.7; }
-  .zh-footer a { color: var(--gold); text-decoration: none; }
-
-  /* ── WhatsApp float ── */
-  .zh-wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .zh-wa-float__btn { width: 56px; height: 56px; border-radius: 50%; background: var(--green-wa); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37,211,102,0.35); transition: transform 0.2s; position: relative; }
-  .zh-wa-float:hover .zh-wa-float__btn { transform: scale(1.08); }
-  .zh-wa-float__btn svg { width: 30px; height: 30px; fill: white; }
-  .zh-wa-float__pulse { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--green-wa); animation: waPulse 2s infinite; }
-  @keyframes waPulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.4); opacity: 0; } }
-  .zh-wa-float__label { background: white; color: #333; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 8px; box-shadow: var(--shadow); white-space: nowrap; }
-</style>
 </head>
 <body>
 
-<!-- ── 0. Header ── -->
-<header class="zh-header">
-  <a href="/" class="zh-logo">
-    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_400/u_https://assets.cdn.filesafe.space/tGT0NBw0s46QQDWPfp3W/media/67531ed7d1a1319bcbad3551.png" alt="ZenHome logo"/>
-  </a>
-  <button class="zh-hamburger" onclick="document.querySelector('.zh-nav').classList.toggle('open')" aria-label="Menú"><span></span><span></span><span></span></button>
-  <nav class="zh-nav">
-    <a href="/">Inicio</a>
-    <a href="/#servicios">Diseño de Cocinas</a>
-    <a href="/proyectos/" class="active">Proyectos</a>
-    <a href="/#equipo">Sobre Nosotros</a>
-    <a href="/#locaciones">Contacto</a>
-    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotización." class="zh-nav-cta" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.318-.726-6.003-1.956l-.42-.317-2.65.889.889-2.65-.317-.42A9.956 9.956 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-      Agenda una cita
-    </a>
-  </nav>
-</header>
-
-<!-- ── 1. Breadcrumb ── -->
-<div class="breadcrumb">
+${marco('cabecera')}
+<main id="contenido">
+<nav class="migas" aria-label="Ruta de navegación">
   <a href="/">Inicio</a> &rsaquo; <a href="/proyectos/">Proyectos</a> &rsaquo; <strong>${escapeHtml(p.title)}</strong>
-</div>
+</nav>
 
-<!-- ── 2. Split Hero ── -->
-<section class="split-hero">
-  <div class="split-hero__info">
-    <span class="split-hero__tag">${tag}</span>
-    <h1>${escapeHtml(p.title)}</h1>
-    <div class="split-hero__meta">
-      ${p.location ? `<span>📍 ${escapeHtml(p.location)}</span>` : ''}
-      ${dateStr ? `<span>📅 ${dateStr}</span>` : ''}
-      ${p.duration ? `<span>⏱ ${escapeHtml(p.duration)}</span>` : ''}
+<article class="obra">
+  <header class="obra__cab">
+    <div>
+      <p class="obra__tipo">${tag}</p>
+      <h1>${escapeHtml(p.title)}</h1>
+      <p class="obra__meta">${[p.location && escapeHtml(p.location), dateStr, p.duration && escapeHtml(p.duration)].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</p>
     </div>
-    ${p.description ? `<p class="split-hero__desc">${escapeHtml(p.description)}</p>` : ''}
-    <a href="https://wa.me/528115269496?text=${waHero}" class="hero-cta" target="_blank" rel="noopener"
-       onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'hero_cta_${slug}'});">
-      ${WA_SVG} ${escapeHtml(seo.cta)}
-    </a>
-  </div>
-  <div class="split-hero__image">
-    <img src="${heroImg}" alt="${escapeHtml(p.title)} - ${escapeHtml(catLabel)} en ${escapeHtml(p.location || 'Monterrey')}" width="900" height="600" fetchpriority="high"/>
-  </div>
-</section>
+    <div>
+      ${p.description ? `<p class="obra__desc">${escapeHtml(p.description)}</p>` : ''}
+      <a href="https://wa.me/528115269496?text=${waHero}" class="hero-cta" target="_blank" rel="noopener"
+         onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'hero_cta_${slug}'});">
+        ${WA_SVG} ${escapeHtml(seo.cta)}
+      </a>
+    </div>
+  </header>
+  <figure class="obra__foto"><img src="${heroImg}" alt="${escapeHtml(p.title)} - ${escapeHtml(catLabel)} en ${escapeHtml(p.location || 'Monterrey')}" width="1200" height="800" fetchpriority="high"/></figure>
 
-<article class="article">
-
-  ${p.challenge ? `<!-- ── 3. El Reto ── -->
-  <h2>El Reto</h2>
-  <div class="challenge-block"><p>${escapeHtml(p.challenge)}</p></div>` : ''}
-
-  ${solutionHtml ? `<!-- ── 4. Nuestra Solución ── -->
-  <h2>Nuestra Solución</h2>
-  ${solutionHtml}` : ''}
-
-  ${specsCards ? `<!-- ── 5. Especificaciones Clave ── -->
-  <h2>Especificaciones del Proyecto</h2>
-  <div class="specs-grid">
+  <div class="relato">
+  ${p.challenge ? `<section class="relato__parte"><h2>El Reto</h2><div class="relato__texto"><p>${escapeHtml(p.challenge)}</p></div></section>` : ''}
+  ${solutionHtml ? `<section class="relato__parte"><h2>Nuestra Solución</h2><div class="relato__texto">${solutionHtml}</div></section>` : ''}
+  ${specsCards ? `<section class="relato__parte"><h2>Especificaciones del Proyecto</h2><div>
+    <div class="specs">
 ${specsCards}
-  </div>` : ''}
+    </div>
+    ${tagsHtml}</div></section>` : tagsHtml}
+  </div>
 
-  ${hasTags ? `<!-- ── 6. Materiales y Estilo ── -->
-  <div class="tags-section">
-    ${materialTags ? `<div class="tags-group"><div class="tags-group-label">Materiales</div>${materialTags}</div>` : ''}
-    ${styleTags ? `<div class="tags-group"><div class="tags-group-label">Estilo</div>${styleTags}</div>` : ''}
-    ${zoneTags ? `<div class="tags-group"><div class="tags-group-label">Zona</div>${zoneTags}</div>` : ''}
-  </div>` : ''}
-
-  ${hasGallery ? `<!-- ── 7. Galería Visual ── -->
+  ${hasGallery ? `<section class="obra__galeria">
   <h2>Galería del Proyecto</h2>
   <div class="gallery-v2">${galleryHtml}
-  </div>` : ''}
+  </div></section>` : ''}
 
   ${videoSection}
 
-  ${hasGallery || videoSection ? `<!-- ── 9. CTA Mid-page ── -->
-  <div class="cta-mid">
+  ${hasGallery || videoSection ? `<div class="cta-mid">
     <h3>${escapeHtml(seo.midCta)}</h3>
     <a href="https://wa.me/528115269496?text=${waMid}" class="cta-wa-btn" target="_blank" rel="noopener"
        onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'mid_cta_${slug}'});">
@@ -717,34 +533,27 @@ ${specsCards}
     </a>
   </div>` : ''}
 
-  ${p.result ? `<!-- ── 10. El Resultado ── -->
-  <div class="section-result">
-    <h2>El Resultado</h2>
-    <p>${escapeHtml(p.result)}</p>
-  </div>` : ''}
+  ${p.result ? `<section class="relato__parte"><h2>El Resultado</h2><div class="relato__texto"><p>${escapeHtml(p.result)}</p></div></section>` : ''}
 
   ${testimonialSection}
 
-  <!-- ── 12. CTA de Cierre ── -->
-  <div class="cta-inline">
-    <h3>${escapeHtml(seo.closeCta || '¿Te gustaría un resultado similar?')}</h3>
-    <p>Cada proyecto ZenHome se diseña a la medida de tu espacio, tu estilo y tu presupuesto.</p>
-    <a href="https://wa.me/528115269496?text=${waClose}" class="cta-wa-btn" target="_blank" rel="noopener"
-       onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'footer_cta_${slug}'});">
-      ${WA_SVG} Quiero una cotización
-    </a>
-    <div class="cta-micro">Respuesta en menos de 2 horas · Sin compromiso</div>
-  </div>
-
-  ${relatedHtml ? `<!-- ── 13. Proyectos Relacionados ── -->
-  <div class="related">
+  ${relatedHtml ? `<section class="related">
     <h2>Proyectos Relacionados</h2>
     <div class="related-grid">
 ${relatedHtml}
     </div>
-  </div>` : ''}
-
+  </section>` : '<div class="related"></div>'}
 </article>
+
+<section class="cierre"><div class="ancho">
+  <h2>${escapeHtml(seo.closeCta || '¿Te gustaría un resultado similar?')}</h2>
+  <p>Cada proyecto ZenHome se diseña a la medida de tu espacio, tu estilo y tu presupuesto.</p>
+  <a href="https://wa.me/528115269496?text=${waClose}" class="boton" target="_blank" rel="noopener"
+     onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'footer_cta_${slug}'});">
+    ${WA_SVG} Quiero una cotización
+  </a>
+  <p class="nota">Respuesta en menos de 2 horas · Sin compromiso</p>
+</div></section>
 
 <!-- ── 14. Links Internos SEO ── -->
 <div class="seo-links">
@@ -757,28 +566,24 @@ ${relatedHtml}
   </div>
 </div>
 
-<footer class="zh-footer">
-  <p>&copy; ${new Date().getFullYear()} <a href="/">ZenHome</a> · Cocinas Integrales y Diseño de Interiores en Monterrey</p>
-</footer>
+</main>
+${marco('pie')}
 
-<a class="zh-wa-float" href="https://wa.me/528115269496?text=${waHero}" target="_blank" rel="noopener"
-   onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'floating_wa_${slug}'});">
-  <div class="zh-wa-float__btn"><div class="zh-wa-float__pulse"></div><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.318-.726-6.003-1.956l-.42-.317-2.65.889.889-2.65-.317-.42A9.956 9.956 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg></div>
-  <span class="zh-wa-float__label">Cotiza gratis</span>
-</a>
+<a class="wa-flotante" href="https://wa.me/528115269496?text=${waHero}" target="_blank" rel="noopener"
+   onclick="gtag('event','whatsapp_click',{event_category:'conversion',event_label:'floating_wa_${slug}'});">${WA_SVG}Cotiza gratis</a>
 
 ${hasGallery ? `<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-  <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">&#8249;</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotos del proyecto">
+  <button class="lightbox-close" aria-label="Cerrar" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav lightbox-prev" aria-label="Foto anterior" onclick="navLightbox(-1)">&#8249;</button>
   <img id="lightbox-img" src="" alt=""/>
-  <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">&#8250;</button>
+  <button class="lightbox-nav lightbox-next" aria-label="Foto siguiente" onclick="navLightbox(1)">&#8250;</button>
 </div>
 <script>
   var lbImgs = ${JSON.stringify(galleryFull)};
-  var lbIdx = 0;
-  function openLightbox(i) { lbIdx = i; document.getElementById('lightbox-img').src = lbImgs[i]; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow='hidden'; }
-  function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow=''; }
+  var lbIdx = 0, lbFoco = null;
+  function openLightbox(i) { lbIdx = i; document.getElementById('lightbox-img').src = lbImgs[i]; lbFoco = document.activeElement; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow='hidden'; document.querySelector('.lightbox-close').focus(); }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow=''; if (lbFoco) lbFoco.focus(); }
   function navLightbox(d) { lbIdx = (lbIdx + d + lbImgs.length) % lbImgs.length; document.getElementById('lightbox-img').src = lbImgs[lbIdx]; }
   document.addEventListener('keydown', function(e) {
     if (!document.getElementById('lightbox').classList.contains('active')) return;
