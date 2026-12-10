@@ -154,7 +154,7 @@
       "name": "¿Cuánto tiempo tarda?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De 4 a 6 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo."
+        "text": "De 7 a 8 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo."
       }
     },
     {
@@ -191,924 +191,63 @@
     }
   ]
 }</script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #37ca37;
-            --secondary: #188bf6;
-            --dark: #0E182C;
-            --light-gray: #f5f5f5;
-            --medium-gray: #6b7280;
-            --border-gray: #e5e7eb;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #1f2937;
-            background-color: #ffffff;
-        }
-
-        /* ========== HEADER ========== */
-        header {
-            background-color: #184ac6;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 30px;
-            width: auto;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* ========== MOBILE HAMBURGER MENU ========== */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.8rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            line-height: 1;
-            z-index: 101;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block !important;
-            }
-
-            .header-container {
-                position: relative;
-                padding: 1rem;
-            }
-
-            nav ul {
-                display: none !important;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 0.5rem 1.5rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                z-index: 100;
-                list-style: none;
-            }
-
-            nav ul.open {
-                display: flex !important;
-            }
-
-            nav ul li {
-                padding: 0.75rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            nav a {
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo img {
-                height: 24px;
-            }
-        }
-@media (max-width: 768px) {
-nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 1rem 2rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            }
-
-            nav ul.open {
-                display: flex;
-            }
-
-            nav ul li {
-                padding: 0.8rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            .header-container {
-                position: relative;
-            }
-        }
-
-        /* ========== HERO SECTION ========== */
-        .hero {
-            background: linear-gradient(135deg, #0E182C 0%, #1a2847 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .hero-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-            font-weight: 700;
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: #d1d5db;
-            line-height: 1.6;
-        }
-
-        .hero-microcopy {
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background-color: #2db82d;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(55, 202, 55, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 3rem 1.5rem;
-            }
-
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-        }
-
-        /* ========== PRICING SECTION ========== */
-        .pricing {
-            background-color: #ffffff;
-            padding: 4rem 2rem;
-        }
-
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--dark);
-            font-weight: 700;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .pricing-card {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            border: 2px solid var(--border-gray);
-            position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-        }
-
-        .pricing-card.popular {
-            border: 2px solid var(--secondary);
-        }
-
-        .pricing-badge {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--secondary);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .pricing-header {
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-
-        .pricing-tier {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .pricing-range {
-            font-size: 1.8rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .pricing-currency {
-            font-size: 0.9rem;
-            color: var(--medium-gray);
-        }
-
-        .pricing-features {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .pricing-features li {
-            padding: 0.75rem 0;
-            color: #1f2937;
-            font-size: 0.95rem;
-            border-bottom: 1px solid var(--border-gray);
-            line-height: 1.6;
-        }
-
-        .pricing-features li:last-child {
-            border-bottom: none;
-        }
-
-        .pricing-ideal {
-            background-color: var(--light-gray);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-            color: #1f2937;
-            text-align: center;
-            font-weight: 500;
-        }
-
-        .pricing-cta {
-            display: block;
-            width: 100%;
-            text-align: center;
-            background-color: var(--primary);
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .pricing-cta:hover {
-            background-color: #2db82d;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(55, 202, 55, 0.3);
-        }
-
-        /* ========== FACTORS SECTION ========== */
-        .factors {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .factors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .factor-card {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--secondary);
-        }
-
-        .factor-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .factor-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .factor-card p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== PROCESS SECTION ========== */
-        .process {
-            background-color: #ffffff;
-            padding: 4rem 2rem;
-        }
-
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .step {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            position: relative;
-        }
-
-        .step-number {
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            background-color: var(--secondary);
-            color: white;
-            border-radius: 50%;
-            line-height: 50px;
-            font-weight: 700;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .step h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .step p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== TRUST SECTION ========== */
-        .trust {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-            text-align: center;
-        }
-
-        .stat-box {
-            padding: 2rem;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: var(--medium-gray);
-            font-weight: 500;
-        }
-
-        .testimonials {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--secondary);
-        }
-
-        .testimonial-text {
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-            color: #1f2937;
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--dark);
-            font-size: 0.9rem;
-        }
-
-        .testimonial-role {
-            font-size: 0.85rem;
-            color: var(--medium-gray);
-        }
-
-        /* ========== MATERIALS SECTION ========== */
-        .materials {
-            background-color: #ffffff;
-            padding: 4rem 2rem;
-        }
-
-        .materials-intro {
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            text-align: center;
-            font-size: 1rem;
-            color: #1f2937;
-            line-height: 1.8;
-        }
-
-        .materials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .material-box {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            border-top: 3px solid var(--primary);
-        }
-
-        .material-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .material-description {
-            font-size: 0.9rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== COVERAGE SECTION ========== */
-        .coverage {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .coverage-intro {
-            max-width: 900px;
-            margin: 0 auto 2rem;
-            text-align: center;
-            font-size: 1.05rem;
-            color: #1f2937;
-        }
-
-        .coverage-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .pill {
-            background-color: white;
-            color: var(--dark);
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            border: 2px solid var(--secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* ========== CROSS-LINKS SECTION ========== */
-        .cross-links {
-            background-color: white;
-            padding: 4rem 2rem;
-        }
-
-        .cross-links-title {
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            color: var(--dark);
-        }
-
-        .cross-links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .cross-link-card {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .cross-link-card:hover {
-            border-color: var(--secondary);
-            transform: translateY(-4px);
-        }
-
-        .cross-link-card h3 {
-            font-size: 1.1rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .cross-link-card p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-        }
-
-        /* ========== FAQ SECTION ========== */
-        .faq {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background-color: white;
-            margin-bottom: 1rem;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: white;
-            border: none;
-            width: 100%;
-            font-size: 1rem;
-            color: var(--dark);
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .faq-question:hover {
-            background-color: var(--light-gray);
-        }
-
-        .faq-question.open {
-            background-color: var(--light-gray);
-        }
-
-        .faq-toggle {
-            font-size: 1.5rem;
-            transition: transform 0.3s ease;
-        }
-
-        .faq-question.open .faq-toggle {
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            color: var(--medium-gray);
-            line-height: 1.8;
-        }
-
-        .faq-answer.open {
-            padding: 1.5rem;
-            max-height: 500px;
-        }
-
-        /* ========== FINAL CTA SECTION ========== */
-        .final-cta {
-            background: linear-gradient(135deg, var(--primary) 0%, #2db82d 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .final-cta h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .final-cta p {
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
-        }
-
-        .final-cta .cta-button {
-            background-color: white;
-            color: var(--primary);
-        }
-
-        .final-cta .cta-button:hover {
-            background-color: var(--light-gray);
-        }
-
-        /* ========== FOOTER ========== */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 2rem 1rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h3 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .footer-section p,
-        .footer-section a,
-        .footer-section li {
-            font-size: 0.9rem;
-            color: #d1d5db;
-            margin-bottom: 0.5rem;
-            text-decoration: none;
-            line-height: 1.8;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-link {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            color: var(--primary);
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
-
-        .social-link:hover {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 1.5rem;
-            text-align: center;
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-
-        /* ========== FLOATING WHATSAPP BUTTON ========== */
-        .floating-whatsapp {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 60px;
-            height: 60px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: white;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            animation: pulse 2s infinite;
-            z-index: 999;
-            transition: transform 0.3s ease;
-        }
-
-        .floating-whatsapp:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            }
-            50% {
-                box-shadow: 0 4px 20px rgba(55, 202, 55, 0.6);
-            }
-            100% {
-                box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .floating-whatsapp {
-                bottom: 1.5rem;
-                right: 1.5rem;
-                width: 55px;
-                height: 55px;
-                font-size: 1.5rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .final-cta h2 {
-                font-size: 1.5rem;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-        }
-
-        /* Comparativa de precios (Palanca E) */
-        .price-table-title { text-align:center; margin:3rem 0 .5rem; font-size:1.35rem; color:var(--dark); }
-        .price-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 auto; max-width:100%; }
-        .price-table { width:100%; min-width:680px; border-collapse:collapse; font-size:.95rem; background:#fff; }
-        .price-table caption { caption-side:bottom; padding-top:.9rem; font-size:.85rem; color:var(--medium-gray); text-align:left; }
-        .price-table th, .price-table td { border:1px solid var(--border-gray); padding:.75rem .9rem; text-align:left; vertical-align:top; }
-        .price-table thead th { background:var(--dark); color:#fff; font-weight:600; }
-        .price-table tbody th { background:var(--light-gray); font-weight:700; color:var(--dark); white-space:nowrap; }
-        .price-table tbody tr:nth-child(even) td { background:#fafafa; }
-    </style>
-    <link rel="stylesheet" href="/styles/nav-dropdown.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210">
 </head>
 <body>
     <!-- HEADER -->
-    <header>
-        <div class="header-container">
-            <a href="/" class="logo"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/tGT0NBw0s46QQDWPfp3W/media/67531ed7d1a1319bcbad3551.png" alt="ZenHome" height="30"></a>
-            <button class="menu-toggle" aria-label="Menú">☰</button>
-            <nav>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li class="nav-has-submenu"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
-                    <ul class="nav-submenu">
-                        <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
-                        <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
-                        <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
-                    </ul>
-                </li>
-                    <li><a href="/closets-monterrey/">Closets</a></li>
-                    <li><a href="/proyectos/">Proyectos</a></li>
-                    <li><a href="/sobre-nosotros/">Nosotros</a></li>
-                    <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
-                    <li><a href="/contacto/">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <!-- zh:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__fila">
+    <a class="cab__logo" href="/" aria-label="ZenHome, inicio"><img src="/img/logo-zenhome-azul.webp" alt="ZenHome" width="156" height="160"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li class="cab__sub"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
+          <ul>
+            <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
+            <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
+            <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
+          </ul>
+        </li>
+        <li><a href="/closets-monterrey/">Closets</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
+        <li><a href="/sobre-nosotros/">Nosotros</a></li>
+        <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="boton cab__cta" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotizaci%C3%B3n.">Cotizar</a>
+    <button class="cab__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<!-- /zh:cabecera -->
+<main id="contenido">
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero hero--foto">
         <div class="hero-container">
             <h1>¿Cuánto Cuesta una Cocina Integral a la Medida en Monterrey?</h1>
-            <p class="hero-pregunta" style="font-size:1.3rem;font-weight:700;margin:0 0 .5rem;">¿Qué te gustaría que fuera diferente en tu cocina?</p>
+            <p class="hero-pregunta">¿Qué te gustaría que fuera diferente en tu cocina?</p>
             <p class="hero-subtitle">Más espacio para guardar, una distribución cómoda y una cocina que disfrutes todos los días. Diseñamos y fabricamos cocinas completas a medida en Monterrey y su zona metropolitana.</p>
-            <p class="hero-precio" style="font-size:1.15rem;font-weight:700;margin:0 0 1.25rem;">Proyectos desde $85,000</p>
-            <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Platiquemos sobre tu cocina</a>
-            <a href="tel:+528115269496" class="cta-button cta-call" style="background:transparent;color:inherit;border:2px solid currentColor;margin-left:.5rem;margin-top:.5rem">Llamar</a>
-            <p class="hero-microcopy" style="margin-top:1rem">+300 cocinas entregadas · 4.4★ Google (69 opiniones) · Fabricación propia</p>
+            <p class="hero-precio">Proyectos desde $85,000</p>
+            <div class="acciones"><a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20vi%20su%20gu%C3%ADa%20de%20precios%20y%20me%20interesa%20cotizar%20una%20cocina%20integral." class="cta-button">Platiquemos sobre tu cocina</a><a href="tel:+528115269496" class="boton boton--linea">Llamar</a></div>
+            <p class="hero-microcopy">+300 cocinas entregadas · 4.4★ Google (69 opiniones) · Fabricación propia</p>
         </div>
+<figure class="hero__foto"><img src="/img/cocina-encino-apodaca.webp" alt="Cocina integral en tono madera y gris con cubierta blanca, hecha por ZenHome" width="600" height="800" fetchpriority="high"><figcaption>Proyecto real en Encino Residencial, Apodaca</figcaption></figure>
     </section>
 
     <!-- PRICING SECTION -->
     <section class="pricing">
         <div class="section-container">
             <h2 class="section-title">Rangos de Precio — Cocinas Integrales en Monterrey (2026)</h2>
-            <div class="pricing-grid">
+            <div class="pricing-grid pricing-grid--lista">
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <div class="pricing-tier">Cocina Funcional</div>
@@ -1123,10 +262,10 @@ nav ul {
                         <li>Diseño 3D + fabricación + instalación</li>
                     </ul>
                     <div class="pricing-ideal">Ideal para: Departamentos y casas pequeñas</div>
-                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20Funcional.%20Quisiera%20cotizar." class="pricing-cta">Cotizar</a>
+                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20Funcional.%20Quisiera%20cotizar." class="cta-button">Cotizar</a>
                 </div>
 
-                <div class="pricing-card popular">
+                <div class="pricing-card featured">
                     <div class="pricing-badge">MÁS POPULAR</div>
                     <div class="pricing-header">
                         <div class="pricing-tier">Cocina Premium</div>
@@ -1142,7 +281,7 @@ nav ul {
                         <li>Espacios a la medida de tus electrodomésticos</li>
                     </ul>
                     <div class="pricing-ideal">Ideal para: Casas residenciales y familias</div>
-                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20Premium.%20Quisiera%20cotizar." class="pricing-cta">Cotizar</a>
+                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20Premium.%20Quisiera%20cotizar." class="cta-button">Cotizar</a>
                 </div>
 
                 <div class="pricing-card">
@@ -1160,103 +299,134 @@ nav ul {
                         <li>Diseño 3D a detalle en showroom</li>
                     </ul>
                     <div class="pricing-ideal">Ideal para: Residencias premium</div>
-                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20de%20Lujo.%20Quisiera%20cotizar." class="pricing-cta">Cotizar</a>
+                    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20Cocina%20de%20Lujo.%20Quisiera%20cotizar." class="cta-button">Cotizar</a>
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- PROBLEMS SECTION -->
+    <section class="problems">
+        <div class="section-container">
+            <h2 class="section-title">¿Te pasa esto con tu cocina?</h2>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <h3>Tienes que mover cosas para poder cocinar</h3>
+                    <p>No hay dónde guardar ni superficie libre para trabajar, y cada vez que cocinas empiezas acomodando.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Sigues adaptándote a una distribución incómoda</h3>
+                    <p>Puertas que ya no cierran, esquinas que no se usan y recorridos de un lado a otro a los que te acostumbraste por años.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>¿La distribución de tu cocina te dificulta preparar tus comidas?</h3>
+                    <p>Poca superficie para trabajar, recorridos de un lado a otro o cosas que estorban mientras cocinas.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Miedo a quedar mal</h3>
+                    <p>Que el proveedor desaparezca con el anticipo o que la cocina se vea barata. Fabricamos en taller propio y entregamos garantía por escrito.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- PROYECTOS (fotos de proyectos reales en la zona metropolitana) -->
-    <section class="proyectos-galeria" style="padding:4rem 1rem">
-        <div class="section-container" style="max-width:1100px;margin:0 auto">
+    <section class="seccion">
+        <div class="section-container">
             <h2 class="section-title">Cocinas que ya entregamos en la zona metropolitana</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem">
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/eduardo-gonzalez-hero.jpg" alt="Cocina acogedora con maderas cálidas en Paseo de los Nogales, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Paseo de los Nogales, Apodaca</figcaption>
+            <div class="galeria">
+<figure>
+                    <img src="/cocinas-integrales-apodaca/img/eduardo-gonzalez-hero.jpg" width="800" height="600" alt="Cocina acogedora con maderas cálidas en Paseo de los Nogales, Apodaca" loading="lazy">
+                    <figcaption>Paseo de los Nogales, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/claudia-alvarado-hero.jpg" alt="Cocina amplia con cubierta de cuarzo negro en Las Cruces, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Las Cruces, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/claudia-alvarado-hero.jpg" width="800" height="600" alt="Cocina amplia con cubierta de cuarzo negro en Las Cruces, Apodaca" loading="lazy">
+                    <figcaption>Las Cruces, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/lourdes-ramos-hero.jpg" alt="Cocina pequeña y elegante con vidrio iluminado en Valterra Residencial, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Valterra Residencial, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/lourdes-ramos-hero.jpg" width="800" height="450" alt="Cocina pequeña y elegante con vidrio iluminado en Valterra Residencial, Apodaca" loading="lazy">
+                    <figcaption>Valterra Residencial, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-guadalupe/img/alfonso-jonathan-despues-1.jpg" alt="Cocina integral en Parques de Guadalupe, vista frontal" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Parques de Guadalupe</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-guadalupe/img/alfonso-jonathan-despues-1.jpg" width="800" height="600" alt="Cocina integral en Parques de Guadalupe, vista frontal" loading="lazy">
+                    <figcaption>Parques de Guadalupe</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/manuel-castillo-despues-2.jpg" alt="Cocina en Encino Residencial, Apodaca, vista lateral" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Encino Residencial, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/manuel-castillo-despues-2.jpg" width="600" height="800" alt="Cocina en Encino Residencial, Apodaca, vista lateral" loading="lazy">
+                    <figcaption>Encino Residencial, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-guadalupe/img/nohemi-saldana-despues-1.jpg" alt="Cocina en Misión de la Silla, Guadalupe, vista general" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Misión de la Silla, Guadalupe</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-guadalupe/img/nohemi-saldana-despues-1.jpg" width="800" height="600" alt="Cocina en Misión de la Silla, Guadalupe, vista general" loading="lazy">
+                    <figcaption>Misión de la Silla, Guadalupe</figcaption>
                 </figure>
             </div>
-            <p style="text-align:center;margin-top:1.5rem"><a href="/proyectos/">Ver más proyectos</a></p>
+            <p class="acciones"><a class="boton boton--linea" href="/proyectos/">Ver más proyectos</a></p>
         </div>
     </section>
 
-    <!-- SITUACIONES -->
-    <section class="situaciones" style="padding:3rem 1rem;background:#f8f9fc">
-        <div class="section-container" style="max-width:900px;margin:0 auto">
-            <h2 class="section-title">¿Te pasa esto con tu cocina?</h2>
-            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>📦 Tienes que mover cosas para poder cocinar.</strong><br>No hay dónde guardar ni superficie libre para trabajar, y cada vez que cocinas empiezas acomodando.</li>
-                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>🔧 Sigues adaptándote a una distribución incómoda.</strong><br>Puertas que ya no cierran, esquinas que no se usan y recorridos de un lado a otro a los que te acostumbraste por años.</li>
-                <li style="background:#fff;border-radius:10px;padding:1.25rem"><strong>🍳 ¿La distribución de tu cocina te dificulta preparar tus comidas?</strong><br>Poca superficie para trabajar, recorridos de un lado a otro o cosas que estorban mientras cocinas.</li>
-            </ul>
-            <p style="text-align:center;margin-top:1.5rem">Cuéntanos qué te gustaría que fuera diferente: empezamos con una llamada.</p>
-        </div>
-    </section>
-
-    <!-- FACTORS SECTION -->
-    <section class="factors">
+    <!-- SERVICES SECTION -->
+    <section class="services" id="servicios">
         <div class="section-container">
-            <h2 class="section-title">¿Qué Afecta el Precio de tu Cocina?</h2>
-            <div class="factors-grid">
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">📐</div>
-                    <h3>Tamaño y Distribución</h3>
+            <h2 class="section-title">¿Qué afecta el precio de tu cocina?</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Tamaño y distribución</h3>
                     <p>Lineal, L, U o isla. Más metros = más material y mano de obra.</p>
                 </div>
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">🪵</div>
-                    <h3>Material de Gabinetes</h3>
+                <div class="service-card">
+                    <h3>Material de gabinetes</h3>
                     <p>Melamina ($), MDF laqueado ($$), MDF laqueado alto brillo ($$$).</p>
                 </div>
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">🪨</div>
-                    <h3>Tipo de Cubierta</h3>
+                <div class="service-card">
+                    <h3>Tipo de cubierta</h3>
                     <p>Granito ($), Cuarzo ($$), Mármol/Dekton ($$$).</p>
                 </div>
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">🔩</div>
-                    <h3>Herrajes y Accesorios</h3>
+                <div class="service-card">
+                    <h3>Herrajes y accesorios</h3>
                     <p>Estándar vs Blum/Hettich premium con soft-close.</p>
                 </div>
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">🍳</div>
+                <div class="service-card">
                     <h3>Electrodomésticos</h3>
                     <p>Corren por tu cuenta, igual que sus conexiones. Diseñamos los espacios con las medidas de tus equipos.</p>
                 </div>
-                <div class="factor-card">
-                    <div class="factor-icon" aria-hidden="true">✏️</div>
-                    <h3>Nivel de Personalización</h3>
+                <div class="service-card">
+                    <h3>Nivel de personalización</h3>
                     <p>Distribución estándar vs diseño completamente a la medida.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PROCESS SECTION -->
-    <section class="process">
+    <!-- TRUST SECTION -->
+    <section class="trust">
         <div class="section-container">
-            <h2 class="section-title">Cómo Trabajamos</h2>
+            <h2 class="section-title">¿Por qué elegir ZenHome para tu cocina integral?</h2>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Proyectos entregados</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">+11</div>
+                    <div class="stat-label">Años de experiencia</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">4.4★</div>
+                    <div class="stat-label">Google (69 opiniones)</div>
+                </div>
+            </div>
+
+            <h3>Lo que dicen nuestros clientes</h3>
+            <ul class="resenas resenas--dos"><li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma, sin duda los recomendaría y buscaría para futuros proyectos.»</blockquote><figcaption><b>Sergio G.</b> · Reseña en Google</figcaption></figure></li><li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Excelente trabajo!!! Cumplieron en tiempo y calidad, me gusto mucho mi cocina!!! Los super recomiendo ✅»</blockquote><figcaption><b>Esmeralda R.</b> · Reseña en Google</figcaption></figure></li></ul>
+</div>
+</section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <div class="section-container">
+            <h2 class="section-title">Cómo trabajamos</h2>
             <div class="steps-container">
                 <div class="step">
                     <div class="step-number">1</div>
@@ -1276,47 +446,7 @@ nav ul {
                 <div class="step">
                     <div class="step-number">4</div>
                     <h3>Visita técnica, fabricación e instalación</h3>
-                    <p>Medimos en tu casa para ajustar cada detalle. Fabricación propia e instalación en 4 a 6 semanas desde la aprobación y el anticipo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TRUST SECTION -->
-    <section class="trust">
-        <div class="section-container">
-            <h2 class="section-title">Por qué Confían en ZenHome</h2>
-
-            <div class="stats-container">
-                <div class="stat-box">
-                    <div class="stat-number">300+</div>
-                    <div class="stat-label">Proyectos</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">4.4★</div>
-                    <div class="stat-label">Google (69 opiniones)</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">2</div>
-                    <div class="stat-label">Sucursales</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">✓</div>
-                    <div class="stat-label">Garantía por Escrito</div>
-                </div>
-            </div>
-
-            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.3rem;">Lo que dicen nuestros clientes</h3>
-            <div class="testimonials">
-                <div class="testimonial">
-                    <p class="testimonial-text">"Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma, sin duda los recomendaría y buscaría para futuros proyectos."</p>
-                    <div class="testimonial-author">- Sergio G.</div>
-                    <div class="testimonial-role">Reseña en Google</div>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"Excelente trabajo!!! Cumplieron en tiempo y calidad, me gusto mucho mi cocina!!! Los super recomiendo ✅️"</p>
-                    <div class="testimonial-author">- Esmeralda R.</div>
-                    <div class="testimonial-role">Reseña en Google</div>
+                    <p>Medimos en tu casa para ajustar cada detalle. Fabricación propia e instalación en 7 a 8 semanas desde la aprobación y el anticipo.</p>
                 </div>
             </div>
         </div>
@@ -1325,7 +455,7 @@ nav ul {
     <!-- MATERIALS SECTION -->
     <section class="materials">
         <div class="section-container">
-            <h2 class="section-title">Materiales que Utilizamos</h2>
+            <h2 class="section-title">Materiales que utilizamos</h2>
             <div class="materials-grid">
                 <div class="material-box">
                     <div class="material-name">MDF Laqueado</div>
@@ -1354,12 +484,12 @@ nav ul {
     <!-- COVERAGE SECTION -->
     <section class="coverage">
         <div class="section-container">
-            <h2 class="section-title">Atendemos Monterrey y Zona Metropolitana</h2>
+            <h2 class="section-title">Atendemos Monterrey y zona metropolitana</h2>
             <div class="coverage-pills">
                 <div class="pill">Monterrey</div>
-                <div class="pill">San Pedro Garza Garcia</div>
+                <div class="pill">San Pedro Garza García</div>
                 <div class="pill">Guadalupe</div>
-                <div class="pill">San Nicolas</div>
+                <div class="pill">San Nicolás</div>
                 <div class="pill">Apodaca</div>
                 <div class="pill">Santa Catarina</div>
                 <div class="pill">Escobedo</div>
@@ -1372,29 +502,42 @@ nav ul {
         </div>
     </section>
 
+    <!-- SERVICIO POR ZONA -->
+    <section class="cross-links">
+        <div class="section-container">
+            <h2 class="cross-links-title">Servicio en tu zona</h2>
+            <div class="cross-links-grid">
+                <a href="/cocinas-integrales-guadalupe/" class="cross-link-card">
+                    <h3>Cocinas Integrales en Guadalupe</h3>
+                    <p>Showroom propio en Linda Vista (C. Tauro 206). Proyectos en Parques de Guadalupe, Misión de la Silla, Contry, Real Cumbres y más.</p>
+                </a>
+                <a href="/cocinas-integrales-apodaca/" class="cross-link-card">
+                    <h3>Cocinas Integrales en Apodaca</h3>
+                    <p>Cobertura completa en fraccionamientos. Proyectos en Encino Residencial, Cerradas Ámbar, Paraje Santa Rosa, Las Cruces y más.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- CROSS-LINKS SECTION -->
     <section class="cross-links">
         <div class="section-container">
-            <h2 class="cross-links-title">Otros Servicios ZenHome</h2>
+            <h2 class="cross-links-title">Otros servicios ZenHome</h2>
             <div class="cross-links-grid">
                 <a href="/cocinas-integrales-monterrey/" class="cross-link-card">
-                    <h3>🍳 Cocinas Integrales en Monterrey</h3>
+                    <h3>Cocinas Integrales en Monterrey</h3>
                     <p>Diseño, fabricación e instalación de cocinas integrales completas a la medida. Conoce el servicio completo.</p>
                 </a>
                 <a href="/materiales-cocina-integral-monterrey/" class="cross-link-card">
-                    <h3>🪵 Materiales de Cocina</h3>
+                    <h3>Materiales de Cocina</h3>
                     <p>Materiales, precios y durabilidad: MDF, lacado y melamina explicados para tu presupuesto.</p>
                 </a>
                 <a href="/closets-monterrey/" class="cross-link-card">
-                    <h3>🪥 Closets a la Medida</h3>
+                    <h3>Closets a la Medida</h3>
                     <p>Diseño y fabricación de clósets personalizados con organización inteligente.</p>
                 </a>
-                <a href="/diseno-interiores-monterrey/" class="cross-link-card">
-                    <h3>🎨 Diseño de Interiores</h3>
-                    <p>Remodelación completa de espacios desde concepto hasta instalación.</p>
-                </a>
                 <a href="/proyectos/" class="cross-link-card">
-                    <h3>📸 Ver Proyectos</h3>
+                    <h3>Ver Proyectos</h3>
                     <p>Galería de 300+ proyectos realizados en Monterrey.</p>
                 </a>
             </div>
@@ -1403,67 +546,36 @@ nav ul {
 
     <!-- FAQ SECTION -->
     <section class="faq">
-        <div class="faq-container">
-            <h2 class="section-title">Preguntas Frecuentes</h2>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Cuánto cuesta una cocina integral a la medida en Monterrey?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. La cotización se presenta en la cita en showroom.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Qué incluye el precio?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito. No incluye electrodomésticos ni sus conexiones (luz, gas y agua), que corren por cuenta del cliente.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿El diseño 3D y la cotización tienen costo?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">No. Los hacemos contigo, sin costo, durante la cita en showroom, después de una llamada inicial para conocer lo que necesitas.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Cuánto tiempo tarda?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">De 4 a 6 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Diferencia entre melamina y MDF laqueado?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Melamina: económica, resistente a humedad, gran variedad de texturas. MDF laqueado: acabados elegantes brillantes o mate, aspecto premium. Ambos son duraderos y de fácil mantenimiento.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Trabajan con electrodomésticos empotrados?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Diseñamos los espacios con las medidas de tus equipos. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Retiran la cocina anterior?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado.</div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>¿Qué zonas cubren?</span>
-                    <span class="faq-toggle">v</span>
-                </button>
-                <div class="faq-answer">Toda la zona metropolitana de Monterrey.</div>
+        <div class="section-container">
+            <h2 class="section-title">Preguntas frecuentes sobre precios de cocinas integrales</h2>
+            <div>
+                <details><summary><h3>¿Cuánto cuesta una cocina integral a la medida en Monterrey?</h3></summary><div class="faq-answer">
+                    <p>Desde $85,000 (funcional) hasta $350,000+ (lujo). Depende de tamaño, materiales, cubierta y acabados. La cotización se presenta en la cita en showroom.</p>
+                </div></details>
+                <details><summary><h3>¿Qué incluye el precio?</h3></summary><div class="faq-answer">
+                    <p>Diseño 3D, fabricación propia, instalación profesional, herrajes con cierre suave y garantía por escrito. No incluye electrodomésticos ni sus conexiones (luz, gas y agua), que corren por cuenta del cliente.</p>
+                </div></details>
+                <details><summary><h3>¿El diseño 3D y la cotización tienen costo?</h3></summary><div class="faq-answer">
+                    <p>No. Los hacemos contigo, sin costo, durante la cita en showroom, después de una llamada inicial para conocer lo que necesitas.</p>
+                </div></details>
+                <details><summary><h3>¿Cuánto tiempo tarda?</h3></summary><div class="faq-answer">
+                    <p>De 7 a 8 semanas para fabricación e instalación, desde que apruebas el diseño y das el anticipo.</p>
+                </div></details>
+                <details><summary><h3>¿Diferencia entre melamina y MDF laqueado?</h3></summary><div class="faq-answer">
+                    <p>Melamina: económica, resistente a humedad, gran variedad de texturas. MDF laqueado: acabados elegantes brillantes o mate, aspecto premium. Ambos son duraderos y de fácil mantenimiento.</p>
+                </div></details>
+                <details><summary><h3>¿Trabajan con electrodomésticos empotrados?</h3></summary><div class="faq-answer">
+                    <p>Diseñamos los espacios con las medidas de tus equipos. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente.</p>
+                </div></details>
+                <details><summary><h3>¿Retiran la cocina anterior?</h3></summary><div class="faq-answer">
+                    <p>Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado.</p>
+                </div></details>
+                <details><summary><h3>¿Qué zonas cubren?</h3></summary><div class="faq-answer">
+                    <p>Toda la zona metropolitana de Monterrey.</p>
+                </div></details>
             </div>
         </div>
     </section>
-
     <!-- FINAL CTA SECTION -->
     <section class="final-cta" id="contacto">
         <div class="section-container">
@@ -1474,92 +586,57 @@ nav ul {
     </section>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>ZenHome</h3>
-                <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
-                <p><strong>Teléfono:</strong> <a href="tel:+528115269496">+52 811 526 9496</a></p>
-                <p><strong>Email:</strong> <a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
-            </div>
-            <div class="footer-section">
-                <h3>Dirección</h3>
-                <p><strong>Showroom 1 (Plaza Tauro):</strong><br>C. Tauro 206<br>Linda Vista<br>Guadalupe, NL 67129</p>
-                <p><strong>Showroom 2 (Plaza Alena Sur, cerca del Tec de Monterrey):</strong><br>Pedro Martínez<br>Nuevo Repueblo<br>Monterrey, NL 64700</p>
-            </div>
-            <div class="footer-section">
-                <h3>Navegación</h3>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li><a href="/cocinas-integrales-monterrey/">Cocinas</a></li>
-                    <li><a href="/closets-monterrey/">Closets</a></li>
-                    <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Precios</a></li>
-                    <li><a href="/sobre-nosotros/">Nosotros</a></li>
-                    <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
-                    <li><a href="/proyectos/">Proyectos</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Por zona</h3>
-                <ul>
-                    <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
-                    <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Redes Sociales</h3>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/ZenHomeMx" class="social-link" target="_blank">f</a>
-                    <a href="https://www.instagram.com/zenhomemx" class="social-link" target="_blank">C</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo Leon, Mexico.</p>
-        </div>
-    </footer>
+    </main>
+<!-- zh:pie -->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__cols">
+      <div>
+        <img class="pie__logo" src="/img/logo-zenhome-blanco.webp" alt="ZenHome" width="156" height="160" loading="lazy">
+        <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
+        <p>Teléfono: <a href="tel:+528115269496">+52 811 526 9496</a><br>WhatsApp: <a href="https://wa.me/528115269496">811 526 9496</a><br><a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/cocinas-integrales-monterrey/">Cocinas integrales</a></li>
+          <li><a href="/closets-monterrey/">Clósets y vestidores</a></li>
+          <li><a href="/diseno-interiores-monterrey/">Diseño de interiores</a></li>
+          <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
+          <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
+          <li><a href="/servicios/">Todos los servicios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conoce más</h3>
+        <ul>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Guía de precios</a></li>
+          <li><a href="/materiales-cocina-integral-monterrey/">Guía de materiales</a></li>
+          <li><a href="/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Showrooms, con cita</h3>
+        <p>Plaza Tauro: C. Tauro 206, Linda Vista, 67129 Guadalupe, N.L.</p>
+        <p>Plaza Alena Sur: Pedro Martínez, Col. Nuevo Repueblo, 64700 Monterrey, N.L.</p>
+        <p>Lunes a domingo, 10:00 a 22:00</p>
+        <p><a href="https://www.facebook.com/ZenHomeMx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/zenhomemx" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@zenhome8" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="pie__legal"><span>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a></div>
+  </div>
+</footer>
+<script src="/styles/zenhome.js?v=20261210" defer></script>
+<!-- /zh:pie -->
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20estoy%20interesado%20en%20una%20cocina%20integral%20a%20la%20medida.%20%C2%BFPodemos%20platicar?" class="floating-whatsapp" title="Cotizar por WhatsApp" aria-label="Cotizar por WhatsApp">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </a>
-
-    <script>
-        function toggleFaq(element) {
-            const question = element;
-            const answer = element.nextElementSibling;
-
-            question.classList.toggle('open');
-            answer.classList.toggle('open');
-        }
-    </script>
+    <a class="wa-flotante" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20estoy%20interesado%20en%20una%20cocina%20integral%20a%20la%20medida.%20%C2%BFPodemos%20platicar?"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Cotiza por WhatsApp</a>
 
     <!-- HAMBURGER MENU SCRIPT -->
-    <script>
-    (function() {
-        var btn = document.querySelector('.menu-toggle');
-        if (!btn) return;
-        var menu = document.querySelector('nav ul');
-        if (!menu) return;
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            menu.classList.toggle('open');
-        });
-        // Close menu when clicking a link
-        menu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                menu.classList.remove('open');
-            });
-        });
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!btn.contains(e.target) && !menu.contains(e.target)) {
-                menu.classList.remove('open');
-            }
-        });
-    })();
-    </script>
+    
 <script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
 </script>

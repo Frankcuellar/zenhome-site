@@ -118,769 +118,57 @@
     }
     </script>
 
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta una cocina integral a la medida en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "El costo depende de los materiales elegidos (granito, cuarzo, melamina, MDF laqueado), el tamaño y los acabados. Nuestros proyectos van desde $85,000 hasta $350,000 o más. El diseño 3D y la cotización no tienen costo: los hacemos contigo en la cita en showroom."}}, {"@type": "Question", "name": "¿Cuánto tiempo tarda la instalación de una cocina integral?", "acceptedAnswer": {"@type": "Answer", "text": "La fabricación y la instalación toman de 4 a 6 semanas, contadas desde que apruebas el diseño y das el anticipo."}}, {"@type": "Question", "name": "¿Qué materiales utilizan para las cocinas integrales?", "acceptedAnswer": {"@type": "Answer", "text": "Utilizamos materiales de calidad: granito pulido, cuarzo engineered, MDF estructural, melamina premium y acero inoxidable. Todos nuestros materiales vienen con garantía del fabricante."}}, {"@type": "Question", "name": "¿Hacen remodelación parcial de cocinas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hacemos cocinas completas a la medida, tanto para casa nueva como para reemplazar una cocina que ya no funciona. No hacemos renovaciones parciales de puertas o cubierta. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente. Puedes ver cómo varía el presupuesto según el alcance en cuánto cuesta una cocina integral en Monterrey."}}, {"@type": "Question", "name": "¿Retiran la cocina anterior?", "acceptedAnswer": {"@type": "Answer", "text": "Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado."}}, {"@type": "Question", "name": "¿Atienden Guadalupe y Apodaca además de Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Trabajamos en Monterrey y zona metropolitana, incluyendo Guadalupe y Apodaca. Nuestro taller de fabricación está en Guadalupe, lo que nos permite tiempos de respuesta cortos en esas zonas. Para confirmar viabilidad según tu domicilio, lo más rápido es escribirnos por WhatsApp."}}, {"@type": "Question", "name": "¿Qué garantía ofrecen sobre la cocina instalada?", "acceptedAnswer": {"@type": "Answer", "text": "Cada proyecto se firma con un contrato que especifica los términos de garantía sobre los muebles fabricados y la instalación, ajustados al alcance y los materiales acordados. Los términos exactos se entregan por escrito antes de iniciar la fabricación, para que tengas claridad sobre cobertura, plazos y soporte post-instalación desde el inicio."}}, {"@type": "Question", "name": "¿Es mejor MDF o melamina para una cocina integral?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del uso, presupuesto y acabado que buscas. MDF: mejor para puertas con relieve y acabados laqueados. Melamina: mejor relación costo-durabilidad para cuerpos, cajones y zonas de alto uso interno. Combinación más común: melamina en la estructura interior y MDF laqueado en las puertas frontales. Para profundizar en cuándo conviene cada uno, revisa nuestra guía de materiales para cocinas integrales."}}, {"@type": "Question", "name": "¿Cuál es el rango de precios de una cocina integral en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "El precio se calcula sobre tres variables: tamaño en metros lineales, materiales (melamina, MDF, laqueado, granito, cuarzo) y acabados (herrajes, isla, iluminación). Una cocina lineal en melamina entra en el rango más accesible; una cocina con isla, laqueado y cuarzo entra en el rango premium. Para una cifra orientativa con tus dimensiones, lo más rápido es enviarnos las medidas aproximadas por WhatsApp. El desglose del presupuesto está detallado en cuánto cuesta una cocina integral en Monterrey."}}, {"@type": "Question", "name": "¿Dónde fabrican las cocinas integrales que instalan en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "La fabricación de las cocinas integrales que instalamos en Monterrey ocurre en nuestro propio taller en Guadalupe, Nuevo León: no subcontratamos la producción ni revendemos módulos de catálogo. El flujo es diseño 3D contigo en showroom, aprobación y anticipo, medición en tu casa, corte y armado en taller, pre-armado completo para verificar ajustes, holguras y herrajes, e instalación en tu domicilio. Trabajar con el fabricante directo elimina el sobreprecio del intermediario y permite modificaciones que un mueble modular de catálogo no admite."}}]}</script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #37ca37;
-            --secondary: #188bf6;
-            --dark: #0E182C;
-            --light-gray: #f5f5f5;
-            --medium-gray: #6b7280;
-            --border-gray: #e5e7eb;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #1f2937;
-            background-color: #ffffff;
-        }
-
-        /* ========== HEADER ========== */
-        header {
-            background-color: #184ac6;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 30px;
-            width: auto;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* ========== MOBILE HAMBURGER MENU ========== */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.8rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            line-height: 1;
-            z-index: 101;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block !important;
-            }
-
-            .header-container {
-                position: relative;
-                padding: 1rem;
-            }
-
-            nav ul {
-                display: none !important;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 0.5rem 1.5rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                z-index: 100;
-                list-style: none;
-            }
-
-            nav ul.open {
-                display: flex !important;
-            }
-
-            nav ul li {
-                padding: 0.75rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            nav a {
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo img {
-                height: 24px;
-            }
-        }
-@media (max-width: 768px) {
-nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #184ac6;
-                flex-direction: column;
-                padding: 1rem 2rem;
-                gap: 0;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            }
-
-            nav ul.open {
-                display: flex;
-            }
-
-            nav ul li {
-                padding: 0.8rem 0;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            .header-container {
-                position: relative;
-            }
-        }
-
-        /* ========== HERO SECTION ========== */
-        .hero {
-            background: linear-gradient(135deg, #0E182C 0%, #1a2847 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .hero-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-            font-weight: 700;
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: #d1d5db;
-            line-height: 1.6;
-        }
-
-        .hero-microcopy {
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background-color: #2db82d;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(55, 202, 55, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 3rem 1.5rem;
-            }
-
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-        }
-
-        /* ========== PROBLEMS SECTION ========== */
-        .problems {
-            background-color: #ffffff;
-            padding: 4rem 2rem;
-        }
-
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--dark);
-            font-weight: 700;
-        }
-
-        .problems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .problem-card {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            border-left: 4px solid #dc2626;
-        }
-
-        .problem-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .problem-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .problem-card p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== SERVICES SECTION ========== */
-        .services {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-top: 4px solid var(--primary);
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-        }
-
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .service-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .service-card p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-        }
-
-        /* ========== TRUST SECTION ========== */
-        .trust {
-            background-color: white;
-            padding: 4rem 2rem;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-            text-align: center;
-        }
-
-        .stat-box {
-            padding: 2rem;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: var(--medium-gray);
-            font-weight: 500;
-        }
-
-        .testimonials {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--secondary);
-        }
-
-        .testimonial-text {
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-            color: #1f2937;
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--dark);
-            font-size: 0.9rem;
-        }
-
-        .testimonial-role {
-            font-size: 0.85rem;
-            color: var(--medium-gray);
-        }
-
-        /* ========== HOW IT WORKS ========== */
-        .how-it-works {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .step {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            position: relative;
-        }
-
-        .step-number {
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            background-color: var(--secondary);
-            color: white;
-            border-radius: 50%;
-            line-height: 50px;
-            font-weight: 700;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .step h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .step p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== MATERIALS SECTION ========== */
-        .materials {
-            background-color: white;
-            padding: 4rem 2rem;
-        }
-
-        .materials-intro {
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            text-align: center;
-            font-size: 1rem;
-            color: #1f2937;
-            line-height: 1.8;
-        }
-
-        .materials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .material-box {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            border-top: 3px solid var(--primary);
-        }
-
-        .material-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .material-description {
-            font-size: 0.9rem;
-            color: var(--medium-gray);
-            line-height: 1.6;
-        }
-
-        /* ========== COVERAGE SECTION ========== */
-        .coverage {
-            background-color: var(--light-gray);
-            padding: 4rem 2rem;
-        }
-
-        .coverage-intro {
-            max-width: 900px;
-            margin: 0 auto 2rem;
-            text-align: center;
-            font-size: 1.05rem;
-            color: #1f2937;
-        }
-
-        .coverage-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .pill {
-            background-color: white;
-            color: var(--dark);
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            border: 2px solid var(--secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* ========== CROSS-LINKS SECTION ========== */
-        .cross-links {
-            background-color: white;
-            padding: 4rem 2rem;
-        }
-
-        .cross-links-title {
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            color: var(--dark);
-        }
-
-        .cross-links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .cross-link-card {
-            background-color: var(--light-gray);
-            padding: 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .cross-link-card:hover {
-            border-color: var(--secondary);
-            transform: translateY(-4px);
-        }
-
-        .cross-link-card h3 {
-            font-size: 1.1rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .cross-link-card p {
-            font-size: 0.95rem;
-            color: var(--medium-gray);
-        }
-
-        /* ========== FINAL CTA SECTION ========== */
-        .final-cta {
-            background: linear-gradient(135deg, var(--primary) 0%, #2db82d 100%);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .final-cta h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .final-cta p {
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
-        }
-
-        .final-cta .cta-button {
-            background-color: white;
-            color: var(--primary);
-        }
-
-        .final-cta .cta-button:hover {
-            background-color: var(--light-gray);
-        }
-
-        /* ========== FOOTER ========== */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 2rem 1rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h3 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .footer-section p,
-        .footer-section a,
-        .footer-section li {
-            font-size: 0.9rem;
-            color: #d1d5db;
-            margin-bottom: 0.5rem;
-            text-decoration: none;
-            line-height: 1.8;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-link {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            color: var(--primary);
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
-
-        .social-link:hover {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 1.5rem;
-            text-align: center;
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-
-        /* ========== FLOATING WHATSAPP BUTTON ========== */
-        .floating-whatsapp {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 60px;
-            height: 60px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: white;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            animation: pulse 2s infinite;
-            z-index: 999;
-            transition: transform 0.3s ease;
-        }
-
-        .floating-whatsapp:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            }
-            50% {
-                box-shadow: 0 4px 20px rgba(55, 202, 55, 0.6);
-            }
-            100% {
-                box-shadow: 0 4px 12px rgba(55, 202, 55, 0.4);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .floating-whatsapp {
-                bottom: 1.5rem;
-                right: 1.5rem;
-                width: 55px;
-                height: 55px;
-                font-size: 1.5rem;
-            }
-        }
-
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .final-cta h2 {
-                font-size: 1.5rem;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="/styles/nav-dropdown.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta una cocina integral a la medida en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "El costo depende de los materiales elegidos (granito, cuarzo, melamina, MDF laqueado), el tamaño y los acabados. Nuestros proyectos van desde $85,000 hasta $350,000 o más. El diseño 3D y la cotización no tienen costo: los hacemos contigo en la cita en showroom."}}, {"@type": "Question", "name": "¿Cuánto tiempo tarda la instalación de una cocina integral?", "acceptedAnswer": {"@type": "Answer", "text": "La fabricación y la instalación toman de 7 a 8 semanas, contadas desde que apruebas el diseño y das el anticipo."}}, {"@type": "Question", "name": "¿Qué materiales utilizan para las cocinas integrales?", "acceptedAnswer": {"@type": "Answer", "text": "Utilizamos materiales de calidad: granito pulido, cuarzo engineered, MDF estructural, melamina premium y acero inoxidable. Todos nuestros materiales vienen con garantía del fabricante."}}, {"@type": "Question", "name": "¿Hacen remodelación parcial de cocinas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hacemos cocinas completas a la medida, tanto para casa nueva como para reemplazar una cocina que ya no funciona. No hacemos renovaciones parciales de puertas o cubierta. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente. Puedes ver cómo varía el presupuesto según el alcance en cuánto cuesta una cocina integral en Monterrey."}}, {"@type": "Question", "name": "¿Retiran la cocina anterior?", "acceptedAnswer": {"@type": "Answer", "text": "Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado."}}, {"@type": "Question", "name": "¿Atienden Guadalupe y Apodaca además de Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Trabajamos en Monterrey y zona metropolitana, incluyendo Guadalupe y Apodaca. Nuestro taller de fabricación está en Guadalupe, lo que nos permite tiempos de respuesta cortos en esas zonas. Para confirmar viabilidad según tu domicilio, lo más rápido es escribirnos por WhatsApp."}}, {"@type": "Question", "name": "¿Qué garantía ofrecen sobre la cocina instalada?", "acceptedAnswer": {"@type": "Answer", "text": "Cada proyecto se firma con un contrato que especifica los términos de garantía sobre los muebles fabricados y la instalación, ajustados al alcance y los materiales acordados. Los términos exactos se entregan por escrito antes de iniciar la fabricación, para que tengas claridad sobre cobertura, plazos y soporte post-instalación desde el inicio."}}, {"@type": "Question", "name": "¿Es mejor MDF o melamina para una cocina integral?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del uso, presupuesto y acabado que buscas. MDF: mejor para puertas con relieve y acabados laqueados. Melamina: mejor relación costo-durabilidad para cuerpos, cajones y zonas de alto uso interno. Combinación más común: melamina en la estructura interior y MDF laqueado en las puertas frontales. Para profundizar en cuándo conviene cada uno, revisa nuestra guía de materiales para cocinas integrales."}}, {"@type": "Question", "name": "¿Cuál es el rango de precios de una cocina integral en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "El precio se calcula sobre tres variables: tamaño en metros lineales, materiales (melamina, MDF, laqueado, granito, cuarzo) y acabados (herrajes, isla, iluminación). Una cocina lineal en melamina entra en el rango más accesible; una cocina con isla, laqueado y cuarzo entra en el rango premium. Para una cifra orientativa con tus dimensiones, lo más rápido es enviarnos las medidas aproximadas por WhatsApp. El desglose del presupuesto está detallado en cuánto cuesta una cocina integral en Monterrey."}}, {"@type": "Question", "name": "¿Dónde fabrican las cocinas integrales que instalan en Monterrey?", "acceptedAnswer": {"@type": "Answer", "text": "La fabricación de las cocinas integrales que instalamos en Monterrey ocurre en nuestro propio taller en Guadalupe, Nuevo León: no subcontratamos la producción ni revendemos módulos de catálogo. El flujo es diseño 3D contigo en showroom, aprobación y anticipo, medición en tu casa, corte y armado en taller, pre-armado completo para verificar ajustes, holguras y herrajes, e instalación en tu domicilio. Trabajar con el fabricante directo elimina el sobreprecio del intermediario y permite modificaciones que un mueble modular de catálogo no admite."}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles/zenhome.css?v=20261210">
 </head>
 <body>
     <!-- HEADER -->
-    <header>
-        <div class="header-container">
-            <a href="/" class="logo"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/tGT0NBw0s46QQDWPfp3W/media/67531ed7d1a1319bcbad3551.png" alt="ZenHome" height="30"></a>
-            <button class="menu-toggle" aria-label="Menú">☰</button>
-            <nav>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li class="nav-has-submenu"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
-                    <ul class="nav-submenu">
-                        <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
-                        <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
-                        <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
-                    </ul>
-                </li>
-                    <li><a href="/closets-monterrey/">Closets</a></li>
-                    <li><a href="/proyectos/">Proyectos</a></li>
-                    <li><a href="/sobre-nosotros/">Nosotros</a></li>
-                    <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
-                    <li><a href="/contacto/">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <!-- zh:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <div class="cab__fila">
+    <a class="cab__logo" href="/" aria-label="ZenHome, inicio"><img src="/img/logo-zenhome-azul.webp" alt="ZenHome" width="156" height="160"></a>
+    <nav class="cab__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li class="cab__sub"><a href="/cocinas-integrales-monterrey/">Cocinas</a>
+          <ul>
+            <li><a href="/cocinas-integrales-monterrey/">Monterrey</a></li>
+            <li><a href="/cocinas-integrales-guadalupe/">Guadalupe</a></li>
+            <li><a href="/cocinas-integrales-apodaca/">Apodaca</a></li>
+          </ul>
+        </li>
+        <li><a href="/closets-monterrey/">Closets</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
+        <li><a href="/sobre-nosotros/">Nosotros</a></li>
+        <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="boton cab__cta" href="https://wa.me/528115269496?text=Hola%20ZenHome%2C%20me%20interesa%20una%20cotizaci%C3%B3n.">Cotizar</a>
+    <button class="cab__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<!-- /zh:cabecera -->
+<main id="contenido">
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero hero--foto">
         <div class="hero-container">
             <h1>Cocinas Integrales a la Medida en Monterrey</h1>
-            <p class="hero-pregunta" style="font-size:1.3rem;font-weight:700;margin:0 0 .5rem;">¿Qué te gustaría que fuera diferente en tu cocina?</p>
+            <p class="hero-pregunta">¿Qué te gustaría que fuera diferente en tu cocina?</p>
             <p class="hero-subtitle">Más espacio para guardar, una distribución cómoda y una cocina que disfrutes todos los días. Diseñamos y fabricamos cocinas completas a medida en Monterrey.</p>
-            <p class="hero-precio" style="font-size:1.15rem;font-weight:700;margin:0 0 1.25rem;">Proyectos desde $85,000</p>
-            <a href="https://wa.me/528115269496?text=Hola,%20vi%20su%20p%C3%A1gina%20de%20cocinas%20integrales%20y%20me%20gustar%C3%ADa%20una%20cotizaci%C3%B3n" class="cta-button">Platiquemos sobre tu cocina</a>
-            <a href="tel:+528115269496" class="cta-button cta-call" style="background:transparent;color:inherit;border:2px solid currentColor;margin-left:.5rem;margin-top:.5rem">Llamar</a>
-            <p class="hero-microcopy" style="margin-top:1rem">+300 cocinas entregadas · 4.4★ Google (69 opiniones) · Fabricación propia</p>
+            <p class="hero-precio">Proyectos desde $85,000</p>
+            <div class="acciones"><a href="https://wa.me/528115269496?text=Hola,%20vi%20su%20p%C3%A1gina%20de%20cocinas%20integrales%20y%20me%20gustar%C3%ADa%20una%20cotizaci%C3%B3n" class="cta-button">Platiquemos sobre tu cocina</a><a href="tel:+528115269496" class="boton boton--linea">Llamar</a></div>
+            <p class="hero-microcopy">+300 cocinas entregadas · 4.4★ Google (69 opiniones) · Fabricación propia</p>
         </div>
+<figure class="hero__foto"><img src="/img/cocina-isla-cumbres.webp" alt="Cocina integral en tonos oscuros con isla y lámparas colgantes, hecha por ZenHome" width="720" height="1280" fetchpriority="high"><figcaption>Proyecto real en Cumbres</figcaption></figure>
     </section>
 
     <!-- PROBLEMS SECTION -->
@@ -889,22 +177,18 @@ nav ul {
             <h2 class="section-title">¿Te suena alguno de estos problemas?</h2>
             <div class="problems-grid">
                 <div class="problem-card">
-                    <div class="problem-icon">📦</div>
                     <h3>Tienes que mover cosas para poder cocinar</h3>
                     <p>No hay dónde guardar ni superficie libre para trabajar, y cada vez que cocinas empiezas acomodando.</p>
                 </div>
                 <div class="problem-card">
-                    <div class="problem-icon">🔧</div>
                     <h3>Sigues adaptándote a una distribución incómoda</h3>
                     <p>Puertas que ya no cierran, esquinas que no se usan y recorridos de un lado a otro a los que te acostumbraste por años.</p>
                 </div>
                 <div class="problem-card">
-                    <div class="problem-icon">🍳</div>
                     <h3>¿La distribución de tu cocina te dificulta preparar tus comidas?</h3>
                     <p>Poca superficie para trabajar, recorridos de un lado a otro o cosas que estorban mientras cocinas.</p>
                 </div>
                 <div class="problem-card">
-                    <div class="problem-icon">🤝</div>
                     <h3>Miedo a quedar mal</h3>
                     <p>Que el proveedor desaparezca con el anticipo o que la cocina se vea barata. Fabricamos en taller propio y entregamos garantía por escrito.</p>
                 </div>
@@ -913,36 +197,36 @@ nav ul {
     </section>
 
     <!-- PROYECTOS (fotos de proyectos reales en la zona metropolitana) -->
-    <section class="proyectos-galeria" style="padding:4rem 1rem">
-        <div class="section-container" style="max-width:1100px;margin:0 auto">
+    <section class="seccion">
+        <div class="section-container">
             <h2 class="section-title">Cocinas que ya entregamos en la zona metropolitana</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem">
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-guadalupe/img/alfonso-jonathan-hero.jpg" alt="Cocina integral terminada en Parques de Guadalupe, con cubierta de cuarzo y MDF alto brillo" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Parques de Guadalupe</figcaption>
+            <div class="galeria">
+<figure>
+                    <img src="/cocinas-integrales-guadalupe/img/alfonso-jonathan-hero.jpg" width="800" height="600" alt="Cocina integral terminada en Parques de Guadalupe, con cubierta de cuarzo y MDF alto brillo" loading="lazy">
+                    <figcaption>Parques de Guadalupe</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/manuel-castillo-hero.jpg" alt="Cocina integral terminada en Encino Residencial, Apodaca, con cubierta de cuarzo" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Encino Residencial, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/manuel-castillo-hero.jpg" width="600" height="800" alt="Cocina integral terminada en Encino Residencial, Apodaca, con cubierta de cuarzo" loading="lazy">
+                    <figcaption>Encino Residencial, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/valeria-hero.jpg" alt="Cocina integral cálida y moderna en Cerradas Ámbar, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Cerradas Ámbar, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/valeria-hero.jpg" width="800" height="800" alt="Cocina integral cálida y moderna en Cerradas Ámbar, Apodaca" loading="lazy">
+                    <figcaption>Cerradas Ámbar, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/paloma-mtz-hero.jpg" alt="Cocina blanca en forma de U con cubierta de cuarzo negro en Fracc Platino, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Fracc Platino, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/paloma-mtz-hero.jpg" width="600" height="800" alt="Cocina blanca en forma de U con cubierta de cuarzo negro en Fracc Platino, Apodaca" loading="lazy">
+                    <figcaption>Fracc Platino, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-apodaca/img/david-cabriales-hero.jpg" alt="Cocina con barra desayunadora y cava integrada en Paraje Santa Rosa, Apodaca" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Paraje Santa Rosa, Apodaca</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-apodaca/img/david-cabriales-hero.jpg" width="800" height="600" alt="Cocina con barra desayunadora y cava integrada en Paraje Santa Rosa, Apodaca" loading="lazy">
+                    <figcaption>Paraje Santa Rosa, Apodaca</figcaption>
                 </figure>
-                <figure style="margin:0;border-radius:12px;overflow:hidden;background:#f3f4f6">
-                    <img src="/cocinas-integrales-guadalupe/img/nohemi-saldana-hero.jpg" alt="Cocina integral en Misión de la Silla, Guadalupe" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
-                    <figcaption style="padding:.6rem .9rem;font-size:.9rem;color:#374151">Misión de la Silla, Guadalupe</figcaption>
+                <figure>
+                    <img src="/cocinas-integrales-guadalupe/img/nohemi-saldana-hero.jpg" width="800" height="600" alt="Cocina integral en Misión de la Silla, Guadalupe" loading="lazy">
+                    <figcaption>Misión de la Silla, Guadalupe</figcaption>
                 </figure>
             </div>
-            <p style="text-align:center;margin-top:1.5rem"><a href="/proyectos/">Ver más proyectos</a></p>
+            <p class="acciones"><a class="boton boton--linea" href="/proyectos/">Ver más proyectos</a></p>
         </div>
     </section>
 
@@ -952,22 +236,18 @@ nav ul {
             <h2 class="section-title">Tipos de cocinas integrales que fabricamos</h2>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon">🎨</div>
                     <h3>Cocinas Modernas</h3>
                     <p>Diseño contemporáneo con líneas limpias, acabados brillantes y almacenamiento inteligente.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">✨</div>
                     <h3>Cocinas Clásicas</h3>
                     <p>Elegancia atemporal con molduras, paneles MDF laqueado y hardware tradicional de calidad.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">🍽️</div>
                     <h3>Islas y Barras</h3>
                     <p>Islas funcionales con almacenamiento, barras para desayunar y extensiones de trabajo.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">🔨</div>
                     <h3>Cocina Nueva Completa</h3>
                     <p>Para tu casa nueva o para reemplazar por completo la cocina que ya no te funciona.</p>
                 </div>
@@ -975,9 +255,8 @@ nav ul {
         </div>
     </section>
 
-
     <!-- REMODELACION SECTION -->
-    <section class="remodelacion">
+    <section class="texto seccion--2">
         <div class="section-container">
             <h2 class="section-title">Cocinas integrales completas a la medida en Monterrey</h2>
             <p>En ZenHome hacemos cocinas completas: las diseñamos, las fabricamos en nuestro taller y las instalamos. Los dos casos más comunes son la casa nueva, donde la cocina de obra no alcanza para cómo vive la familia, y la cocina de años que ya no funciona: falta almacenamiento, las puertas fallan o la distribución estorba.</p>
@@ -1006,21 +285,10 @@ nav ul {
                 </div>
             </div>
 
-            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.3rem;">Lo que dicen nuestros clientes</h3>
-            <div class="testimonials">
-                <div class="testimonial">
-                    <p class="testimonial-text">"Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma, sin duda los recomendaría y buscaría para futuros proyectos."</p>
-                    <div class="testimonial-author">— Sergio G.</div>
-                    <div class="testimonial-role">Reseña en Google</div>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"Excelente trabajo!!! Cumplieron en tiempo y calidad, me gusto mucho mi cocina!!! Los super recomiendo ✅️"</p>
-                    <div class="testimonial-author">— Esmeralda R.</div>
-                    <div class="testimonial-role">Reseña en Google</div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <h3>Lo que dicen nuestros clientes</h3>
+            <ul class="resenas resenas--dos"><li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Excelente servicio por parte de ZenHome, en especial Mayra desde la primera cita me aconsejo muy bien sobre cómo aprovechar mi espacio al maximo y la cocina estuvo en tiempo y forma, sin duda los recomendaría y buscaría para futuros proyectos.»</blockquote><figcaption><b>Sergio G.</b> · Reseña en Google</figcaption></figure></li><li><figure><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Excelente trabajo!!! Cumplieron en tiempo y calidad, me gusto mucho mi cocina!!! Los super recomiendo ✅»</blockquote><figcaption><b>Esmeralda R.</b> · Reseña en Google</figcaption></figure></li></ul>
+</div>
+</section>
 
     <!-- HOW IT WORKS -->
     <section class="how-it-works">
@@ -1045,15 +313,14 @@ nav ul {
                 <div class="step">
                     <div class="step-number">4</div>
                     <h3>Visita técnica, fabricación e instalación</h3>
-                    <p>Medimos en tu casa para ajustar cada detalle. Fabricación propia e instalación en 4 a 6 semanas desde la aprobación y el anticipo.</p>
+                    <p>Medimos en tu casa para ajustar cada detalle. Fabricación propia e instalación en 7 a 8 semanas desde la aprobación y el anticipo.</p>
                 </div>
             </div>
         </div>
     </section>
 
-
     <!-- FABRICACION SECTION -->
-    <section class="fabricacion">
+    <section class="texto">
         <div class="section-container">
             <h2 class="section-title">Fabricación de cocinas integrales en Monterrey: taller propio</h2>
             <p>En la fabricación de cocinas integrales en Monterrey, la diferencia entre comprar a un revendedor y trabajar con un fabricante directo se nota en tres cosas concretas: el precio sin intermediarios, el control sobre modificaciones que no caben en un catálogo modular y la trazabilidad del proceso de principio a fin. ZenHome fabrica en taller propio en Guadalupe, Nuevo León — no subcontratamos la producción.</p>
@@ -1114,17 +381,17 @@ nav ul {
     </section>
 
     <!-- SERVICIO POR ZONA -->
-    <section class="cross-links" style="background:#f5f5f5">
+    <section class="cross-links">
         <div class="section-container">
             <h2 class="cross-links-title">Servicio en tu zona</h2>
-            <p style="text-align:center;max-width:640px;margin:0 auto 2rem;color:#6b7280;font-size:0.95rem;line-height:1.6">Páginas dedicadas con proyectos reales, colonias atendidas y tiempos de respuesta específicos por municipio.</p>
+            <p class="section-subtitle">Páginas dedicadas con proyectos reales, colonias atendidas y tiempos de respuesta específicos por municipio.</p>
             <div class="cross-links-grid">
                 <a href="/cocinas-integrales-guadalupe/" class="cross-link-card">
-                    <h3>📍 Cocinas Integrales en Guadalupe</h3>
+                    <h3>Cocinas Integrales en Guadalupe</h3>
                     <p>Showroom propio en Linda Vista (C. Tauro 206). Proyectos en Parques de Guadalupe, Misión de la Silla, Contry, Real Cumbres y más.</p>
                 </a>
                 <a href="/cocinas-integrales-apodaca/" class="cross-link-card">
-                    <h3>📍 Cocinas Integrales en Apodaca</h3>
+                    <h3>Cocinas Integrales en Apodaca</h3>
                     <p>Cobertura completa en fraccionamientos. Proyectos en Encino Residencial, Cerradas Ámbar, Paraje Santa Rosa, Las Cruces y más.</p>
                 </a>
             </div>
@@ -1137,81 +404,60 @@ nav ul {
             <h2 class="cross-links-title">Otros servicios ZenHome</h2>
             <div class="cross-links-grid">
                 <a href="/materiales-cocina-integral-monterrey/" class="cross-link-card">
-                    <h3>🪵 Guía de Materiales</h3>
+                    <h3>Guía de Materiales</h3>
                     <p>MDF con melamina o lacado — te explicamos cuál conviene según tu caso y presupuesto.</p>
                 </a>
                 <a href="/closets-monterrey/" class="cross-link-card">
-                    <h3>🚪 Closets a la Medida</h3>
+                    <h3>Closets a la Medida</h3>
                     <p>Diseño y fabricación de closets personalizados con organización inteligente y acabados premium en Monterrey.</p>
                 </a>
                 <a href="/cuanto-cuesta-cocina-integral-monterrey/" class="cross-link-card">
-                    <h3>💲 ¿Cuánto Cuesta una Cocina Integral?</h3>
+                    <h3>¿Cuánto Cuesta una Cocina Integral?</h3>
                     <p>Rangos de precio por tipo de material, tamaño y acabado. Guía para calcular tu presupuesto en Monterrey.</p>
                 </a>
                 <a href="/proyectos/" class="cross-link-card">
-                    <h3>📸 Galería de Proyectos</h3>
+                    <h3>Galería de Proyectos</h3>
                     <p>Mira 300+ proyectos realizados en Monterrey. Cocinas, closets y espacios que transformamos para nuestros clientes.</p>
                 </a>
             </div>
         </div>
     </section>
 
-    <style>
-        .faq-section { padding: 4rem 2rem; background: #ffffff; }
-        .faq-section .section-container { max-width: 900px; margin: 0 auto; }
-        .faq-list { margin-top: 2rem; }
-        .faq-item { border-bottom: 1px solid #e5e7eb; padding: 1.25rem 0; }
-        .faq-item:last-child { border-bottom: none; }
-        .faq-item h3 { font-size: 1.1rem; color: var(--dark, #111827); margin: 0 0 0.5rem; }
-        .faq-item p { color: #4b5563; line-height: 1.6; margin: 0; }
-        .faq-item a { color: inherit; text-decoration: underline; }
-    </style>
-
     <!-- FAQ SECTION -->
-    <section class="faq-section">
+    <section class="faq">
         <div class="section-container">
             <h2 class="section-title">Preguntas frecuentes sobre cocinas integrales</h2>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <h3>¿Cuánto cuesta una cocina integral a la medida en Monterrey?</h3>
+            <div>
+                <details><summary><h3>¿Cuánto cuesta una cocina integral a la medida en Monterrey?</h3></summary><div class="faq-answer">
                     <p>El costo depende de los materiales elegidos (granito, cuarzo, melamina, MDF laqueado), el tamaño y los acabados. Nuestros proyectos van desde $85,000 hasta $350,000 o más. El diseño 3D y la cotización no tienen costo: los hacemos contigo en la cita en showroom.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Cuánto tiempo tarda la instalación de una cocina integral?</h3>
-                    <p>La fabricación y la instalación toman de 4 a 6 semanas, contadas desde que apruebas el diseño y das el anticipo.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Qué materiales utilizan para las cocinas integrales?</h3>
+                </div></details>
+                <details><summary><h3>¿Cuánto tiempo tarda la instalación de una cocina integral?</h3></summary><div class="faq-answer">
+                    <p>La fabricación y la instalación toman de 7 a 8 semanas, contadas desde que apruebas el diseño y das el anticipo.</p>
+                </div></details>
+                <details><summary><h3>¿Qué materiales utilizan para las cocinas integrales?</h3></summary><div class="faq-answer">
                     <p>Utilizamos materiales de calidad: granito pulido, cuarzo engineered, MDF estructural, melamina premium y acero inoxidable. Todos nuestros materiales vienen con garantía del fabricante.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Hacen remodelación parcial de cocinas?</h3>
+                </div></details>
+                <details><summary><h3>¿Hacen remodelación parcial de cocinas?</h3></summary><div class="faq-answer">
                     <p>No. Hacemos cocinas completas a la medida, tanto para casa nueva como para reemplazar una cocina que ya no funciona. No hacemos renovaciones parciales de puertas o cubierta. Los electrodomésticos y sus conexiones (luz, gas y agua) corren por cuenta del cliente. Puedes ver cómo varía el presupuesto según el alcance en <a href="/cuanto-cuesta-cocina-integral-monterrey/">cuánto cuesta una cocina integral en Monterrey</a>.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Retiran la cocina anterior?</h3>
+                </div></details>
+                <details><summary><h3>¿Retiran la cocina anterior?</h3></summary><div class="faq-answer">
                     <p>Podemos retirar tu cocina anterior. Este servicio tiene un costo adicional y se cotiza por separado.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Atienden Guadalupe y Apodaca además de Monterrey?</h3>
+                </div></details>
+                <details><summary><h3>¿Atienden Guadalupe y Apodaca además de Monterrey?</h3></summary><div class="faq-answer">
                     <p>Sí. Trabajamos en Monterrey y zona metropolitana, incluyendo <a href="/cocinas-integrales-guadalupe/">Guadalupe</a> y <a href="/cocinas-integrales-apodaca/">Apodaca</a>. Nuestro taller de fabricación está en Guadalupe, lo que nos permite tiempos de respuesta cortos en esas zonas. Para confirmar viabilidad según tu domicilio, lo más rápido es escribirnos por WhatsApp.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Qué garantía ofrecen sobre la cocina instalada?</h3>
+                </div></details>
+                <details><summary><h3>¿Qué garantía ofrecen sobre la cocina instalada?</h3></summary><div class="faq-answer">
                     <p>Cada proyecto se firma con un contrato que especifica los términos de garantía sobre los muebles fabricados y la instalación, ajustados al alcance y los materiales acordados. Los términos exactos se entregan por escrito antes de iniciar la fabricación, para que tengas claridad sobre cobertura, plazos y soporte post-instalación desde el inicio.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Es mejor MDF o melamina para una cocina integral?</h3>
+                </div></details>
+                <details><summary><h3>¿Es mejor MDF o melamina para una cocina integral?</h3></summary><div class="faq-answer">
                     <p>Depende del uso, presupuesto y acabado que buscas. <strong>MDF:</strong> mejor para puertas con relieve y acabados laqueados. <strong>Melamina:</strong> mejor relación costo-durabilidad para cuerpos, cajones y zonas de alto uso interno. <strong>Combinación más común:</strong> melamina en la estructura interior y MDF laqueado en las puertas frontales. Para profundizar en cuándo conviene cada uno, revisa nuestra guía de <a href="/materiales-cocina-integral-monterrey/">materiales para cocinas integrales</a>.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Cuál es el rango de precios de una cocina integral en Monterrey?</h3>
+                </div></details>
+                <details><summary><h3>¿Cuál es el rango de precios de una cocina integral en Monterrey?</h3></summary><div class="faq-answer">
                     <p>El precio se calcula sobre tres variables: tamaño en metros lineales, materiales (melamina, MDF, laqueado, granito, cuarzo) y acabados (herrajes, isla, iluminación). Una cocina lineal en melamina entra en el rango más accesible; una cocina con isla, laqueado y cuarzo entra en el rango premium. Para una cifra orientativa con tus dimensiones, lo más rápido es enviarnos las medidas aproximadas por WhatsApp. El desglose del presupuesto está detallado en <a href="/cuanto-cuesta-cocina-integral-monterrey/">cuánto cuesta una cocina integral en Monterrey</a>.</p>
-                </div>
-                <div class="faq-item">
-                    <h3>¿Dónde fabrican las cocinas integrales que instalan en Monterrey?</h3>
+                </div></details>
+                <details><summary><h3>¿Dónde fabrican las cocinas integrales que instalan en Monterrey?</h3></summary><div class="faq-answer">
                     <p>La fabricación de las cocinas integrales que instalamos en Monterrey ocurre en nuestro propio taller en Guadalupe, Nuevo León: no subcontratamos la producción ni revendemos módulos de catálogo. El flujo es diseño 3D contigo en showroom, aprobación y anticipo, medición en tu casa, corte y armado en taller, pre-armado completo para verificar ajustes, holguras y herrajes, e instalación en tu domicilio. Trabajar con el fabricante directo elimina el sobreprecio del intermediario y permite modificaciones que un mueble modular de catálogo no admite.</p>
-                </div>
+                </div></details>
             </div>
         </div>
     </section>
@@ -1226,83 +472,57 @@ nav ul {
     </section>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>ZenHome</h3>
-                <p>Diseño y fabricación de cocinas integrales, closets y espacios a la medida en Monterrey.</p>
-                <p><strong>Teléfono:</strong> <a href="tel:+528115269496">+52 811 526 9496</a></p>
-                <p><strong>WhatsApp:</strong> <a href="https://wa.me/528115269496">528115269496</a></p>
-            </div>
-            <div class="footer-section">
-                <h3>Dirección</h3>
-                <p><strong>Showroom 1 (Plaza Tauro):</strong><br>C. Tauro 206<br>Linda Vista<br>Guadalupe, NL 67129</p>
-                <p><strong>Showroom 2 (Plaza Alena Sur, cerca del Tec de Monterrey):</strong><br>Pedro Martínez<br>Nuevo Repueblo<br>Monterrey, NL 64700</p>
-            </div>
-            <div class="footer-section">
-                <h3>Navegación</h3>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li><a href="/cocinas-integrales-monterrey/">Cocinas</a></li>
-                    <li><a href="/closets-monterrey/">Closets</a></li>
-                    <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Precios</a></li>
-                    <li><a href="/sobre-nosotros/">Nosotros</a></li>
-                    <li><a href="/blog/5-errores-remodelar-cocina">Blog</a></li>
-                    <li><a href="/proyectos/">Proyectos</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Por zona</h3>
-                <ul>
-                    <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
-                    <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Redes Sociales</h3>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/ZenHomeMx" class="social-link" target="_blank">f</a>
-                    <a href="https://www.instagram.com/zenhomemx" class="social-link" target="_blank">📷</a>
-                </div>
-                <p style="margin-top: 1rem;">Síguenos para ver proyectos, tips de decoración y antes/después.</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</p>
-        </div>
-    </footer>
+    </main>
+<!-- zh:pie -->
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__cols">
+      <div>
+        <img class="pie__logo" src="/img/logo-zenhome-blanco.webp" alt="ZenHome" width="156" height="160" loading="lazy">
+        <p>Diseño y fabricación de cocinas integrales, clósets y espacios a la medida en Monterrey.</p>
+        <p>Teléfono: <a href="tel:+528115269496">+52 811 526 9496</a><br>WhatsApp: <a href="https://wa.me/528115269496">811 526 9496</a><br><a href="mailto:contacto@zenhome.com.mx">contacto@zenhome.com.mx</a></p>
+      </div>
+      <div>
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/cocinas-integrales-monterrey/">Cocinas integrales</a></li>
+          <li><a href="/closets-monterrey/">Clósets y vestidores</a></li>
+          <li><a href="/diseno-interiores-monterrey/">Diseño de interiores</a></li>
+          <li><a href="/cocinas-integrales-guadalupe/">Cocinas en Guadalupe</a></li>
+          <li><a href="/cocinas-integrales-apodaca/">Cocinas en Apodaca</a></li>
+          <li><a href="/servicios/">Todos los servicios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Conoce más</h3>
+        <ul>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/cuanto-cuesta-cocina-integral-monterrey/">Guía de precios</a></li>
+          <li><a href="/materiales-cocina-integral-monterrey/">Guía de materiales</a></li>
+          <li><a href="/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Showrooms, con cita</h3>
+        <p>Plaza Tauro: C. Tauro 206, Linda Vista, 67129 Guadalupe, N.L.</p>
+        <p>Plaza Alena Sur: Pedro Martínez, Col. Nuevo Repueblo, 64700 Monterrey, N.L.</p>
+        <p>Lunes a domingo, 10:00 a 22:00</p>
+        <p><a href="https://www.facebook.com/ZenHomeMx" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/zenhomemx" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@zenhome8" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="pie__legal"><span>&copy; 2026 ZenHome. Todos los derechos reservados. Monterrey, Nuevo León, México.</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a></div>
+  </div>
+</footer>
+<script src="/styles/zenhome.js?v=20261210" defer></script>
+<!-- /zh:pie -->
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/528115269496?text=Hola,%20estoy%20interesado%20en%20una%20cocina%20integral%20a%20la%20medida.%20%C2%BFPodemos%20platicar?" class="floating-whatsapp" title="Contactar por WhatsApp">
-        💬
-    </a>
+    <a class="wa-flotante" href="https://wa.me/528115269496?text=Hola,%20estoy%20interesado%20en%20una%20cocina%20integral%20a%20la%20medida.%20%C2%BFPodemos%20platicar?"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Cotiza por WhatsApp</a>
 
     <!-- HAMBURGER MENU SCRIPT -->
-    <script>
-    (function() {
-        var btn = document.querySelector('.menu-toggle');
-        if (!btn) return;
-        var menu = document.querySelector('nav ul');
-        if (!menu) return;
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            menu.classList.toggle('open');
-        });
-        // Close menu when clicking a link
-        menu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                menu.classList.remove('open');
-            });
-        });
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!btn.contains(e.target) && !menu.contains(e.target)) {
-                menu.classList.remove('open');
-            }
-        });
-    })();
-    </script>
+    
 <script>/* ZH medicion contacto v1 (2026-11-26): mide clics a WhatsApp y llamada en todas las paginas */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var oc=a.getAttribute('onclick')||'';if(oc.indexOf('gtag(')>-1)return;var p=location.pathname;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1){gtag('event','whatsapp_click',{event_category:'conversion',event_label:'auto_'+p,link_url:h.split('?')[0]});}else if(h.indexOf('tel:')===0){gtag('event','phone_click',{event_category:'conversion',event_label:'auto_'+p});}},true);
 </script>
